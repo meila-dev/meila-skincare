@@ -464,7 +464,6 @@
       "31": ["Oran", "Bir El Djir", "Es Sénia", "Arzew", "Aïn El Turk", "Gdyel", "Bethioua", "Oued Tlelat"],
       "25": ["Constantine", "El Khroub", "Aïn Smara", "Hamma Bouziane", "Didouche Mourad", "Zighoud Youcef"]
     };
-      .then(r => r.json()).then(d => { ALL_COMMUNES = d; }).catch(() => {});
     let cart = {};
     function renderProducts() { document.getElementById("products-grid").innerHTML = PRODUCTS.map(p => `<div class="product-card"><div class="product-img-wrap"><span class="badge-tag">${p.tag}</span><img src="${p.image}" alt="${p.name}" /></div><div class="product-body"><div class="product-brand">${p.brand}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-footer"><span class="product-price">${p.price.toLocaleString()} DA</span><button class="btn-add" onclick="addToCart('${p.id}')">+ Ajouter</button></div></div></div>`).join(""); }
     function initWilayas() { const s = document.getElementById("cust-wilaya"); WILAYAS.forEach(w => { const o = document.createElement("option"); o.value = w.code; o.textContent = `${w.code} - ${w.name}`; s.appendChild(o); }); }
