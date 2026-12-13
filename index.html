@@ -390,9 +390,79 @@
 <body>
 
   <div class="top-bar">
-    Paiement à la livraison (58 Wilayas via Anderson) • Remise en main propre offerte sur Akbou (en face de la bibliothèque Haroun) ♡
+    Paiement à la livraison (69 Wilayas via Anderson) • Remise en main propre offerte sur Akbou (en face de la bibliothèque Haroun)
   </div>
 
   <header>
-    <div class="brand-title">Meila</div>
-    <div class="brand-sub">Skincare</div>
+    <img src="./logo.png" alt="Meila Skincare" style="max-height: 110px; margin: 0 auto; display: block; mix-blend-mode: multiply;" />
+    <div class="brand-tagline">Your beauty, our priority ♡ • Skincare • Beauty • Selfcare</div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Nos Soins Authentiques</h2>
+    <p class="section-desc">Sélection dermocosmétique & coréenne pour traiter les imperfections, l'hyperpigmentation et réparer la barrière cutanée.</p>
+    <div class="products-grid" id="products-grid"></div>
+    <div class="info-box">
+      <h3>Conditions de livraison, contrôle & retour ⚠️</h3>
+      <ul>
+        <li><strong>Livraison 58 Wilayas :</strong> Expédition rapide via <em>Anderson E-commerce Logistics</em> (à domicile ou en bureau Stop Desk).</li>
+        <li><strong>Option Akbou (Gratuite) :</strong> Remise en main propre offerte uniquement sur Akbou, juste en face de la <strong>bibliothèque Haroun</strong>.</li>
+        <li><strong>Contrôle à la réception :</strong> Vérifie ton colis sur place devant le livreur. Les retours sont acceptés uniquement à l'instant de la livraison en cas de produit endommagé ou d'erreur de commande.</li>
+        <li><strong>Après le départ du livreur :</strong> Aucun retour n'est accepté, sauf présentation d'une <strong>vidéo d'unboxing complète et non coupée</strong> montrant le colis scellé avant ouverture.</li>
+      </ul>
+    </div>
+  </main>
+  <button class="floating-cart-btn" onclick="openCart()"><span>🛍️ Voir mon panier (<span id="cart-count">0</span>)</span><span>•</span><span id="cart-btn-total">0 DA</span></button>
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-content">
+      <div class="modal-header"><h3>Finaliser ma commande</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+      <div id="cart-items-container"></div>
+      <form id="order-form" onsubmit="submitOrder(event)">
+        <div class="form-group"><label>Nom & Prénom *</label><input type="text" id="cust-name" required placeholder="Ex : Sarah Benali" /></div>
+        <div class="form-group"><label>Numéro de téléphone *</label><input type="tel" id="cust-phone" required placeholder="Ex : 0550 12 34 56" /></div>
+        <div class="form-group"><label>Wilaya *</label><select id="cust-wilaya" required onchange="updateDeliveryOptions()"><option value="">-- Choisis ta wilaya --</option></select></div>
+        <div class="form-group"><label>Mode de livraison *</label>
+          <div class="delivery-options">
+            <label class="radio-card" id="opt-desk-card"><span><input type="radio" name="deliveryType" value="desk" checked onchange="calculateTotals()" /> Bureau (Stop Desk Anderson)</span><strong id="price-desk-label">-- DA</strong></label>
+            <label class="radio-card" id="opt-home-card"><span><input type="radio" name="deliveryType" value="home" onchange="calculateTotals()" /> À Domicile</span><strong id="price-home-label">-- DA</strong></label>
+            <label class="radio-card" id="opt-akbou-card" style="display:none;"><span><input type="radio" name="deliveryType" value="akbou" onchange="calculateTotals()" /> Main propre Akbou (en face bibliothèque Haroun)</span><strong>Gratuit (0 DA)</strong></label>
+          </div>
+        </div>
+        <div class="form-group" id="commune-group"><label>Commune / Adresse exacte *</label><input type="text" id="cust-address" required placeholder="Ex : Commune, quartier ou bureau Stop Desk" /></div>
+        <div class="summary-box">
+          <div class="summary-row"><span>Sous-total produits :</span><span id="summary-subtotal">0 DA</span></div>
+          <div class="summary-row"><span>Frais de livraison :</span><span id="summary-shipping">0 DA</span></div>
+          <div class="summary-total"><span>Total à payer à la livraison :</span><span id="summary-total">0 DA</span></div>
+        </div>
+        <button type="submit" class="btn-submit" id="submit-btn">Confirmer ma commande (COD)</button>
+      </form>
+      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>Meila Skincare</strong> ! Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
+    </div>
+  </div>
+  <script>
+    const PRODUCTS = [
+  { id: "arencia", brand: "Arencia", name: "Arencia Vitamine C booster shot", tag: "Éclat & Taches", price: 3600, desc: "Sérum concentré à la vitamine C et à l'hysope pour raviver l'éclat du teint, estomper les taches brunes et unifier la peau.", image: "./arencia.png" },
+  { id: "pigmentbio", brand: "Bioderma", name: "Pigmentbio Sensitive Areas", tag: "Anti-Hyperpigmentation", price: 5500, desc: "Soin éclaircissant ciblé qui réduit les taches brunes (visage ou zones de frottements) et unifie le teint en douceur.", image: "./pigmentbio.png" },
+  { id: "effaclar", brand: "La Roche-Posay", name: "Effaclar Duo+ M", tag: "Anti-Imperfections", price: 3800, desc: "Soin triple correction : réduit les boutons, désobstrue les pores, régule le sébum et prévient les marques post-acné.", image: "./effaclar.png" },
+  { id: "sebium", brand: "Bioderma", name: "Sébium Gel Moussant", tag: "Nettoyant Purifiant", price: 3200, desc: "Gel nettoyant doux qui purifie l'épiderme sans dessécher et limite l'excès de sébum des peaux mixtes à grasses.", image: "./sebium.png" },
+  { id: "cicalfate", brand: "Avène", name: "Cicalfate+ Crème Réparatrice", tag: "Réparation & Apaisement", price: 3200, desc: "Crème réparatrice protectrice qui apaise immédiatement les irritations et aide la peau à cicatriser sans traces.", image: "./cicalfate.png" }
+];
+
+    const WILAYAS = [
+      { code: "01", name: "Adrar", home: 1400, desk: 700 }, { code: "02", name: "Chlef", home: 800, desk: 450 }, { code: "03", name: "Laghouat", home: 950, desk: 550 }, { code: "04", name: "Oum El Bouaghi", home: 800, desk: 450 }, { code: "05", name: "Batna", home: 800, desk: 450 }, { code: "06", name: "Béjaïa", home: 500, desk: 300 }, { code: "07", name: "Biskra", home: 950, desk: 550 }, { code: "08", name: "Béchar", home: 1300, desk: 700 }, { code: "09", name: "Blida", home: 750, desk: 400 }, { code: "10", name: "Bouira", home: 700, desk: 450 }, { code: "11", name: "Tamanrasset", home: 1600, desk: 800 }, { code: "12", name: "Tébessa", home: 800, desk: 450 }, { code: "13", name: "Tlemcen", home: 900, desk: 500 }, { code: "14", name: "Tiaret", home: 800, desk: 450 }, { code: "15", name: "Tizi Ouzou", home: 650, desk: 450 }, { code: "16", name: "Alger", home: 600, desk: 400 }, { code: "17", name: "Djelfa", home: 950, desk: 550 }, { code: "18", name: "Jijel", home: 700, desk: 450 }, { code: "19", name: "Sétif", home: 750, desk: 450 }, { code: "20", name: "Saïda", home: 800, desk: 450 }, { code: "21", name: "Skikda", home: 750, desk: 450 }, { code: "22", name: "Sidi Bel Abbès", home: 750, desk: 450 }, { code: "23", name: "Annaba", home: 800, desk: 450 }, { code: "24", name: "Guelma", home: 800, desk: 450 }, { code: "25", name: "Constantine", home: 750, desk: 450 }, { code: "26", name: "Médéa", home: 750, desk: 450 }, { code: "27", name: "Mostaganem", home: 750, desk: 450 }, { code: "28", name: "M'Sila", home: 850, desk: 450 }, { code: "29", name: "Mascara", home: 750, desk: 450 }, { code: "30", name: "Ouargla", home: 1000, desk: 800 }, { code: "31", name: "Oran", home: 700, desk: 450 }, { code: "32", name: "El Bayadh", home: 1050, desk: 550 }, { code: "33", name: "Illizi", home: 1700, desk: 850 }, { code: "34", name: "Bordj Bou Arreridj", home: 750, desk: 450 }, { code: "35", name: "Boumerdès", home: 750, desk: 450 }, { code: "36", name: "El Tarf", home: 850, desk: 450 }, { code: "37", name: "Tindouf", home: 1500, desk: null }, { code: "38", name: "Tissemsilt", home: 800, desk: null }, { code: "39", name: "El Oued", home: 1000, desk: 600 }, { code: "40", name: "Khenchela", home: 800, desk: 450 }, { code: "41", name: "Souk Ahras", home: 800, desk: 450 }, { code: "42", name: "Tipaza", home: 750, desk: 450 }, { code: "43", name: "Mila", home: 750, desk: 450 }, { code: "44", name: "Aïn Defla", home: 750, desk: 450 }, { code: "45", name: "Naâma", home: 1100, desk: 600 }, { code: "46", name: "Aïn Témouchent", home: 750, desk: 450 }, { code: "47", name: "Ghardaïa", home: 1000, desk: 600 }, { code: "48", name: "Relizane", home: 750, desk: 450 }, { code: "49", name: "Timimoun", home: 1400, desk: null }, { code: "50", name: "Bordj Badji Mokhtar", home: 1600, desk: null }, { code: "51", name: "Ouled Djellal", home: 950, desk: 500 }, { code: "52", name: "Béni Abbès", home: 1000, desk: null }, { code: "53", name: "In Salah", home: 1600, desk: 800 }, { code: "54", name: "In Guezzam", home: 1000, desk: null }, { code: "55", name: "Touggourt", home: 1000, desk: 600 }, { code: "56", name: "Djanet", home: 1750, desk: 850 }, { code: "57", name: "El M'Ghair", home: 1000, desk: 600 }, { code: "58", name: "El Meniaa", home: 1000, desk: null }
+    ];
+    let cart = {};
+    function renderProducts() { document.getElementById("products-grid").innerHTML = PRODUCTS.map(p => `<div class="product-card"><div class="product-img-wrap"><span class="badge-tag">${p.tag}</span><img src="${p.image}" alt="${p.name}" /></div><div class="product-body"><div class="product-brand">${p.brand}</div><div class="product-name">${p.name}</div><div class="product-desc">${p.desc}</div><div class="product-footer"><span class="product-price">${p.price.toLocaleString()} DA</span><button class="btn-add" onclick="addToCart('${p.id}')">+ Ajouter</button></div></div></div>`).join(""); }
+    function initWilayas() { const s = document.getElementById("cust-wilaya"); WILAYAS.forEach(w => { const o = document.createElement("option"); o.value = w.code; o.textContent = `${w.code} - ${w.name}`; s.appendChild(o); }); }
+    function addToCart(id) { cart[id] = (cart[id] || 0) + 1; updateFloatingCart(); }
+    function changeQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; renderCartItems(); updateFloatingCart(); calculateTotals(); }
+    function updateFloatingCart() { let c = 0, t = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) { c += q; t += p.price * q; } } document.getElementById("cart-count").textContent = c; document.getElementById("cart-btn-total").textContent = t.toLocaleString() + " DA"; }
+    function renderCartItems() { const c = document.getElementById("cart-items-container"), e = Object.entries(cart); if (e.length === 0) { c.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin:16px 0;">Ton panier est vide. Ajoute un soin pour commander ♡</p>`; document.getElementById("order-form").style.display = "none"; return; } document.getElementById("order-form").style.display = "block"; c.innerHTML = e.map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); return `<div class="cart-item"><div><strong>${p.brand} — ${p.name}</strong><br/><span style="color:var(--text-muted);">${p.price.toLocaleString()} DA × ${q}</span></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty('${id}', -1)">-</button><span>${q}</span><button type="button" class="qty-btn" onclick="changeQty('${id}', 1)">+</button></div></div>`; }).join(""); }
+    function updateDeliveryOptions() { const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), dc = document.getElementById("opt-desk-card"), ac = document.getElementById("opt-akbou-card"), dr = document.querySelector('input[value="desk"]'), hr = document.querySelector('input[value="home"]'); if (!w) { document.getElementById("price-desk-label").textContent = "-- DA"; document.getElementById("price-home-label").textContent = "-- DA"; ac.style.display = "none"; calculateTotals(); return; } document.getElementById("price-home-label").textContent = w.home + " DA"; if (w.desk === null) { dc.classList.add("disabled"); document.getElementById("price-desk-label").textContent = "Non disponible"; hr.checked = true; } else { dc.classList.remove("disabled"); document.getElementById("price-desk-label").textContent = w.desk + " DA"; } if (w.code === "06") { ac.style.display = "flex"; } else { ac.style.display = "none"; if (document.querySelector('input[value="akbou"]').checked) dr.checked = true; } calculateTotals(); }
+    function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) sub += p.price * q; } const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked')?.value, ci = document.getElementById("cust-address"), cg = document.getElementById("commune-group"); let ship = 0; if (type === "akbou") { ship = 0; cg.style.display = "none"; ci.required = false; ci.value = "Remise en main propre Akbou (Bibliothèque Haroun)"; } else { cg.style.display = "block"; ci.required = true; if (ci.value === "Remise en main propre Akbou (Bibliothèque Haroun)") ci.value = ""; if (w) ship = (type === "desk" && w.desk !== null) ? w.desk : w.home; } document.getElementById("summary-subtotal").textContent = sub.toLocaleString() + " DA"; document.getElementById("summary-shipping").textContent = ship.toLocaleString() + " DA"; document.getElementById("summary-total").textContent = (sub + ship).toLocaleString() + " DA"; }
+    function openCart() { document.getElementById("success-msg").style.display = "none"; renderCartItems(); calculateTotals(); document.getElementById("cart-modal").classList.add("open"); }
+    function closeCart() { document.getElementById("cart-modal").classList.remove("open"); }
+    async function submitOrder(e) { e.preventDefault(); const btn = document.getElementById("submit-btn"); btn.disabled = true; btn.textContent = "Envoi en cours..."; const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked').value; let sub = 0; const items = Object.entries(cart).map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); sub += p.price * q; return `${p.brand} ${p.name} (x${q})`; }).join(" + "); let ship = 0, dl = ""; if (type === "akbou") { ship = 0; dl = "Main propre Akbou (Bib. Haroun)"; } else if (type === "desk") { ship = w.desk; dl = "Stop Desk (Bureau Anderson)"; } else { ship = w.home; dl = "À Domicile"; } const payload = { date: new Date().toLocaleString("fr-DZ"), nom: document.getElementById("cust-name").value, telephone: document.getElementById("cust-phone").value, wilaya: `${w.code} - ${w.name}`, livraison: dl, adresse: document.getElementById("cust-address").value, produits: items, sousTotal: sub + " DA", fraisLivraison: ship + " DA", total: (sub + ship) + " DA" }; try { if (GOOGLE_SCRIPT_URL !== "COLLE_TON_LIEN_GOOGLE_SCRIPT_ICI") { await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } cart = {}; updateFloatingCart(); document.getElementById("order-form").style.display = "none"; document.getElementById("cart-items-container").innerHTML = ""; document.getElementById("success-msg").style.display = "block"; } catch (err) { alert("Erreur, réessaie."); } finally { btn.disabled = false; btn.textContent = "Confirmer ma commande (COD)"; } }
+    renderProducts(); initWilayas();
+  </script>
+</body>
+</html>
