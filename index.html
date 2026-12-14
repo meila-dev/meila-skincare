@@ -385,6 +385,68 @@
       color: var(--bordeaux);
       margin-bottom: 8px;
     }
+      <main class="container">
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="filterCategory('all', this)">Tous les soins</button>
+      <button class="tab-btn" onclick="filterCategory('taches', this)">Anti-Taches & Éclat</button>
+      <button class="tab-btn" onclick="filterCategory('imperfections', this)">Anti-Imperfections</button>
+      <button class="tab-btn" onclick="filterCategory('reparation', this)">Réparation</button>
+      <button class="tab-btn" onclick="filterCategory('livraison', this)">Tarifs & Livraison</button>
+    </div>
+
+    <div id="catalog-section">
+      <h2 class="section-title" id="section-title">Nos Soins Authentiques</h2>
+      <p class="section-desc" id="section-desc">Clique sur un soin pour voir ses bienfaits, ses photos et comment l'utiliser ♡</p>
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+
+    <div id="delivery-section" style="display:none;">
+      <h2 class="section-title">Tarifs de Livraison (58 Wilayas)</h2>
+      <p class="section-desc">Expédition rapide via Anderson E-commerce Logistics • Paiement à la livraison</p>
+      <div class="info-box" style="margin-top:0;">
+        <h3>Option Akbou (Gratuite) 📍</h3>
+        <p style="font-size:0.9rem;">Remise en main propre offerte uniquement sur <strong>Akbou</strong>, juste en face de la <strong>bibliothèque Haroun</strong>.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="rates-table">
+          <thead><tr><th>Code</th><th>Wilaya</th><th>Bureau (Stop Desk)</th><th>À Domicile</th></tr></thead>
+          <tbody id="rates-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>Conditions de livraison, contrôle & retour ⚠️</h3>
+      <ul>
+        <li><strong>Livraison 58 Wilayas :</strong> Expédition rapide via <em>Anderson E-commerce Logistics</em> (à domicile ou en bureau Stop Desk).</li>
+        <li><strong>Option Akbou (Gratuite) :</strong> Remise en main propre offerte uniquement sur Akbou, juste en face de la <strong>bibliothèque Haroun</strong>.</li>
+        <li><strong>Contrôle à la réception :</strong> Vérifie ton colis sur place devant le livreur. Les retours sont acceptés uniquement à l'instant de la livraison en cas de produit endommagé ou d'erreur de commande.</li>
+        <li><strong>Après le départ du livreur :</strong> Aucun retour n'est accepté, sauf présentation d'une <strong>vidéo d'unboxing complète et non coupée</strong> montrant le colis scellé avant ouverture.</li>
+      </ul>
+    </div>
+  </main>
+
+  <!-- Modale Fiche Produit Détaillée -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="detail-title">Détails du soin</h3>
+        <button class="close-btn" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="detail-gallery">
+        <img id="detail-main-img" class="main-img" src="" alt="" />
+        <div class="thumbs-row" id="detail-thumbs"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span id="detail-brand" style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;"></span>
+        <span id="detail-price" style="font-size:1.3rem; font-weight:700; color:var(--bordeaux);"></span>
+      </div>
+      <div class="detail-section"><h4>✨ À quoi il sert</h4><p id="detail-benefits"></p></div>
+      <div class="detail-section"><h4>💧 Comment l'utiliser</h4><p id="detail-usage"></p></div>
+      <div class="detail-section"><h4>🌿 Pour quel type de peau</h4><p id="detail-skintype"></p></div>
+      <button class="btn-submit" id="detail-add-btn">+ Ajouter au panier</button>
+    </div>
+  </div>
   </style>
 </head>
 <body>
