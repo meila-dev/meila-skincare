@@ -404,6 +404,8 @@
     .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .product-img-wrap, .detail-gallery { background-color: #FFFFFF; padding-top: 32px; border-bottom: 1px solid var(--baby-pink-soft); }
     #detail-modal .modal-content { max-width: 680px; }
+        .floating-cart-btn { border: 1px solid rgba(250, 246, 240, 0.25); padding: 13px 24px; font-size: 0.88rem; letter-spacing: 0.4px; box-shadow: 0 12px 30px rgba(45, 10, 18, 0.25); transition: transform 0.2s ease, background 0.2s ease; }
+    .floating-cart-btn:hover { background-color: var(--bordeaux-hover); transform: translateX(-50%) translateY(-2px); }
   </style>
 </head>
 <body>
@@ -433,10 +435,10 @@
     </div>
 
     <div id="delivery-section" style="display:none;">
-      <h2 class="section-title">Tarifs de Livraison (58 Wilayas)</h2>
+      <h2 class="section-title">Tarifs de Livraison (69 Wilayas)</h2>
       <p class="section-desc">Expédition rapide via Anderson E-commerce Logistics • Paiement à la livraison</p>
       <div class="info-box" style="margin-top:0;">
-        <h3>Option Akbou (Gratuite) </h3>
+        <h3>Option Akbou (Gratuite)</h3>
         <p style="font-size:0.9rem;">Remise en main propre offerte uniquement sur <strong>Akbou</strong>, juste en face de la <strong>bibliothèque Haroun</strong>.</p>
       </div>
       <div style="overflow-x:auto;">
@@ -479,7 +481,12 @@
       <button class="btn-submit" id="detail-add-btn">+ Ajouter au panier</button>
     </div>
   </div>
-  <button class="floating-cart-btn" onclick="openCart()"><span>🛍️ Voir mon panier (<span id="cart-count">0</span>)</span><span>•</span><span id="cart-btn-total">0 DA</span></button>
+    <button class="floating-cart-btn" onclick="openCart()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+    <span>Panier (<span id="cart-count">0</span>)</span>
+    <span style="opacity:0.4;">|</span>
+    <span id="cart-btn-total">0 DA</span>
+  </button>
   <div class="modal-overlay" id="cart-modal">
     <div class="modal-content">
       <div class="modal-header"><h3>Finaliser ma commande</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
