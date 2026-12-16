@@ -407,6 +407,11 @@
         .floating-cart-btn { border: 1px solid rgba(250, 246, 240, 0.25); padding: 13px 24px; font-size: 0.88rem; letter-spacing: 0.4px; box-shadow: 0 12px 30px rgba(45, 10, 18, 0.25); transition: transform 0.2s ease, background 0.2s ease; }
     .floating-cart-btn:hover { background-color: var(--bordeaux-hover); transform: translateX(-50%) translateY(-2px); }
         .detail-section p { white-space: pre-line; }
+        .stock-badge { position: absolute; top: 10px; right: 10px; font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .stock-in { background: #EAF6EE; color: #1E6F3D; border: 1px solid #C2E5CE; }
+    .stock-out { background: #FDECEC; color: #9E2A2B; border: 1px solid #F5C2C2; }
+    .card-qty-box { display: flex; align-items: center; gap: 8px; background: var(--baby-pink-soft); padding: 4px 8px; border-radius: 10px; border: 1px solid var(--baby-pink); }
+    .btn-add:disabled { background: #B8A9AC; cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -520,7 +525,7 @@
    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW21KODu9RhMeOvMdlgWGuM9j-lnx08E0Gx01RYrvbUqMldU9KzfNguyUT8a7E1N8/exec";
        const PRODUCTS = [
       {
-        id: "arencia", category: "taches", brand: "Arencia",
+        id: "arencia", category: "taches", brand: "Arencia", inStock: true,
         name: "Arencia Vitamin C Booster shot (30ml)", tag: "Éclat & Taches", price: 3800,
         desc: "Sérum concentré à la vitamine C qui ravive l'éclat des peaux ternes et unifie le teint.",
         images: ["./arencia.png.jpeg", "./arencia 1.jpeg"],
@@ -529,7 +534,7 @@
         skintype: "Tous types de peaux, particulièrement les teints ternes, irréguliers ou sujets aux taches."
       },
       {
-        id: "pigmentbio", category: "taches", brand: "Bioderma",
+        id: "pigmentbio", category: "taches", brand: "Bioderma", inStock: true,
         name: "Pigmentbio Sensitive Areas (75ml)", tag: "Anti-Hyperpigmentation", price: 5500,
         desc: "Soin éclaircissant ciblé qui réduit les taches brunes et unifie le teint en douceur.",
         images: ["./pigmentbio.png.jpeg", "bioderma 1.jpg"],
@@ -538,7 +543,7 @@
         skintype: "Peaux sensibles sujettes aux taches brunes et à l'hyperpigmentation."
       },
       {
-        id: "effaclar", category: "imperfections", brand: "La Roche-Posay",
+        id: "effaclar", category: "imperfections", brand: "La Roche-Posay", inStock: true,
         name: "Effaclar Duo+ M (40ml)", tag: "Anti-Imperfections", price: 3800,
         desc: "Soin triple correction : réduit les boutons, désobstrue les pores et prévient les marques.",
         images: ["./effaclar.png.jpeg", "effaclar.jpg"],
@@ -547,7 +552,7 @@
         skintype: "Peaux mixtes à grasses à tendance acnéique."
       },
       {
-        id: "sebium", category: "imperfections", brand: "Bioderma",
+        id: "sebium", category: "imperfections", brand: "Bioderma", inStock: true,
         name: "Sébium Gel Moussant (200ml)", tag: "Nettoyant Purifiant", price: 3200,
         desc: "Gel nettoyant doux qui purifie l'épiderme sans dessécher et limite l'excès de sébum.",
         images: ["./sebium.png.jpeg"],
@@ -556,7 +561,7 @@
         skintype: "Peaux mixtes, grasses ou à imperfections."
       },
       {
-        id: "cicalfate", category: "reparation", brand: "Avène",
+        id: "cicalfate", category: "reparation", brand: "Avène", inStock: true,
         name: "Cicalfate+ Crème Réparatrice (40ml)", tag: "Réparation & Apaisement", price: 3200,
         desc: "Crème réparatrice protectrice qui apaise immédiatement et aide la peau à cicatriser sans traces.",
         images: ["./cicalfate.png.jpeg", "avene.jpg"],
@@ -690,12 +695,41 @@
       }
     }
 
+        function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p || p.inStock === false) return;
+      cart[id] = (cart[id] || 0) + 1;
+      updateFloatingCart();
+      renderProducts();
+    }
+
+    function changeQty(id, d) {
+      cart[id] = (cart[id] || 0) + d;
+      if (cart[id] <= 0) delete cart[id];
+      renderCartItems();
+      updateFloatingCart();
+      calculateTotals();
+      renderProducts();
+    }
+
     function renderProducts() {
       const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
-      document.getElementById("products-grid").innerHTML = list.map(p => `
-        <div class="product-card">
+      document.getElementById("products-grid").innerHTML = list.map(p => {
+        const available = p.inStock !== false;
+        const qty = cart[p.id] || 0;
+        const stockHtml = available
+          ? `<span class="stock-badge stock-in">En stock</span>`
+          : `<span class="stock-badge stock-out">Épuisé</span>`;
+        const actionHtml = !available
+          ? `<button class="btn-add" disabled>Rupture</button>`
+          : (qty > 0
+              ? `<div class="card-qty-box"><button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button><strong>${qty}</strong><button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button></div>`
+              : `<button class="btn-add" onclick="addToCart('${p.id}')">+ Ajouter</button>`);
+        return `
+        <div class="product-card" style="${!available ? 'opacity:0.78;' : ''}">
           <div class="product-img-wrap" onclick="openDetail('${p.id}')">
             <span class="badge-tag">${p.tag}</span>
+            ${stockHtml}
             <img src="${p.images[0]}" alt="${p.name}" />
           </div>
           <div class="product-body">
@@ -705,10 +739,11 @@
             <button type="button" class="btn-details" onclick="openDetail('${p.id}')">Voir la fiche & utilisation</button>
             <div class="product-footer">
               <span class="product-price">${p.price.toLocaleString()} DA</span>
-              <button class="btn-add" onclick="addToCart('${p.id}')">+ Ajouter</button>
+              ${actionHtml}
             </div>
           </div>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     }
 
     function openDetail(id) {
