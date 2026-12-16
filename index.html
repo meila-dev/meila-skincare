@@ -525,7 +525,7 @@
    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxW21KODu9RhMeOvMdlgWGuM9j-lnx08E0Gx01RYrvbUqMldU9KzfNguyUT8a7E1N8/exec";
        const PRODUCTS = [
       {
-        id: "arencia", category: "taches", brand: "Arencia", inStock: true,
+        id: "arencia", category: "taches", brand: "Arencia", Stock: 4,
         name: "Arencia Vitamin C Booster shot (30ml)", tag: "Éclat & Taches", price: 3800,
         desc: "Sérum concentré à la vitamine C qui ravive l'éclat des peaux ternes et unifie le teint.",
         images: ["./arencia.png.jpeg", "./arencia 1.jpeg"],
@@ -534,7 +534,7 @@
         skintype: "Tous types de peaux, particulièrement les teints ternes, irréguliers ou sujets aux taches."
       },
       {
-        id: "pigmentbio", category: "taches", brand: "Bioderma", inStock: true,
+        id: "pigmentbio", category: "taches", brand: "Bioderma", Stock: 4,
         name: "Pigmentbio Sensitive Areas (75ml)", tag: "Anti-Hyperpigmentation", price: 5500,
         desc: "Soin éclaircissant ciblé qui réduit les taches brunes et unifie le teint en douceur.",
         images: ["./pigmentbio.png.jpeg", "bioderma 1.jpg"],
@@ -543,7 +543,7 @@
         skintype: "Peaux sensibles sujettes aux taches brunes et à l'hyperpigmentation."
       },
       {
-        id: "effaclar", category: "imperfections", brand: "La Roche-Posay", inStock: true,
+        id: "effaclar", category: "imperfections", brand: "La Roche-Posay", Stock: 4,
         name: "Effaclar Duo+ M (40ml)", tag: "Anti-Imperfections", price: 3800,
         desc: "Soin triple correction : réduit les boutons, désobstrue les pores et prévient les marques.",
         images: ["./effaclar.png.jpeg", "effaclar.jpg"],
@@ -552,7 +552,7 @@
         skintype: "Peaux mixtes à grasses à tendance acnéique."
       },
       {
-        id: "sebium", category: "imperfections", brand: "Bioderma", inStock: true,
+        id: "sebium", category: "imperfections", brand: "Bioderma", Stock: 3,
         name: "Sébium Gel Moussant (200ml)", tag: "Nettoyant Purifiant", price: 3200,
         desc: "Gel nettoyant doux qui purifie l'épiderme sans dessécher et limite l'excès de sébum.",
         images: ["./sebium.png.jpeg"],
@@ -561,7 +561,7 @@
         skintype: "Peaux mixtes, grasses ou à imperfections."
       },
       {
-        id: "cicalfate", category: "reparation", brand: "Avène", inStock: true,
+        id: "cicalfate", category: "reparation", brand: "Avène", Stock: 3,
         name: "Cicalfate+ Crème Réparatrice (40ml)", tag: "Réparation & Apaisement", price: 3200,
         desc: "Crème réparatrice protectrice qui apaise immédiatement et aide la peau à cicatriser sans traces.",
         images: ["./cicalfate.png.jpeg", "avene.jpg"],
@@ -695,16 +695,27 @@
       }
     }
 
-        function addToCart(id) {
+            function addToCart(id) {
       const p = PRODUCTS.find(x => x.id === id);
-      if (!p || p.inStock === false) return;
-      cart[id] = (cart[id] || 0) + 1;
+      const currentQty = cart[id] || 0;
+      if (!p || p.stock <= 0) return;
+      if (currentQty >= p.stock) {
+        alert(`Stock limité : il ne reste que ${p.stock} exemplaire(s) disponible(s) pour ce soin.`);
+        return;
+      }
+      cart[id] = currentQty + 1;
       updateFloatingCart();
       renderProducts();
     }
 
     function changeQty(id, d) {
-      cart[id] = (cart[id] || 0) + d;
+      const p = PRODUCTS.find(x => x.id === id);
+      const nextQty = (cart[id] || 0) + d;
+      if (p && nextQty > p.stock) {
+        alert(`Stock limité : il ne reste que ${p.stock} exemplaire(s) disponible(s) pour ce soin.`);
+        return;
+      }
+      cart[id] = nextQty;
       if (cart[id] <= 0) delete cart[id];
       renderCartItems();
       updateFloatingCart();
@@ -715,15 +726,18 @@
     function renderProducts() {
       const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
       document.getElementById("products-grid").innerHTML = list.map(p => {
-        const available = p.inStock !== false;
+        const available = p.stock > 0;
         const qty = cart[p.id] || 0;
-        const stockHtml = available
-          ? `<span class="stock-badge stock-in">En stock</span>`
-          : `<span class="stock-badge stock-out">Épuisé</span>`;
+        const atMax = qty >= p.stock;
+        const stockHtml = !available
+          ? `<span class="stock-badge stock-out">Épuisé</span>`
+          : (p.stock <= 3
+              ? `<span class="stock-badge stock-in">Plus que ${p.stock} en stock</span>`
+              : `<span class="stock-badge stock-in">En stock</span>`);
         const actionHtml = !available
           ? `<button class="btn-add" disabled>Rupture</button>`
           : (qty > 0
-              ? `<div class="card-qty-box"><button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button><strong>${qty}</strong><button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)">+</button></div>`
+              ? `<div class="card-qty-box"><button type="button" class="qty-btn" onclick="changeQty('${p.id}', -1)">-</button><strong>${qty}</strong><button type="button" class="qty-btn" onclick="changeQty('${p.id}', 1)" ${atMax ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>+</button></div>`
               : `<button class="btn-add" onclick="addToCart('${p.id}')">+ Ajouter</button>`);
         return `
         <div class="product-card" style="${!available ? 'opacity:0.78;' : ''}">
