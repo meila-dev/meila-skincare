@@ -412,6 +412,14 @@
     .stock-out { background: #FDECEC; color: #9E2A2B; border: 1px solid #F5C2C2; }
     .card-qty-box { display: flex; align-items: center; gap: 8px; background: var(--baby-pink-soft); padding: 4px 8px; border-radius: 10px; border: 1px solid var(--baby-pink); }
     .btn-add:disabled { background: #B8A9AC; cursor: not-allowed; }
+    .trust-strip { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; letter-spacing: 0.3px; }
+    .site-footer { background-color: var(--bordeaux); color: var(--bg-cream); text-align: center; padding: 36px 20px 96px; margin-top: 48px; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .footer-sub { font-size: 0.85rem; opacity: 0.85; margin-bottom: 18px; }
+    .footer-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 20px; }
+    .footer-link { display: inline-flex; align-items: center; gap: 6px; color: var(--bg-cream); text-decoration: none; border: 1px solid rgba(250, 246, 240, 0.35); padding: 8px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 500; transition: background 0.2s; }
+    .footer-link:hover { background: rgba(250, 246, 240, 0.14); }
+    .footer-copy { font-size: 0.76rem; opacity: 0.7; border-top: 1px solid rgba(250, 246, 240, 0.15); padding-top: 16px; max-width: 600px; margin: 0 auto; }
   </style>
 </head>
 <body>
@@ -423,6 +431,13 @@
   <header>
     <img src="./logo.jpg" alt="Meila Skincare" style="max-height: 200px; max-width: 90%; width: auto; margin: 0 auto 8px; display: block; border-radius: 14px;" />
     <div class="brand-tagline">Votre beauté, notre priorité.<br>Skincare • Beauty • Selfcare</div>
+        <div class="trust-strip">
+      <span>Soins 100 % Authentiques</span>
+      <span>•</span>
+      <span>Paiement à la livraison (69 Wilayas)</span>
+      <span>•</span>
+      <span>Expédition rapide 24–48h</span>
+    </div>
   </header>
   <main class="container">
     <div class="tabs-bar">
@@ -494,6 +509,19 @@
   <div class="modal-overlay" id="cart-modal">
     <div class="modal-content">
       <div class="modal-header"><h3>Finaliser ma commande</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+        <footer class="site-footer">
+    <div class="footer-brand">Meila Skincare</div>
+    <div class="footer-sub">Votre beauté, notre priorité • Akbou, Béjaïa</div>
+    <div class="footer-socials">
+      <a href="https://tiktok.com/meilaofficiel" target="_blank" class="footer-link">TikTok</a>
+      <a href="https://instagram.com/meilaofficiel" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/message/UB3DRNYJ3F4BP1" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+    <div class="footer-copy">
+      Livraison 69 Wilayas via Anderson E-commerce Logistics • Remise en main propre offerte à Akbou (Bibliothèque Haroun)<br>
+      © 2026 Meila Skincare. Tous droits réservés.
+    </div>
+  </footer>
       <div id="cart-items-container"></div>
       <form id="order-form" onsubmit="submitOrder(event)">
         <div class="form-group"><label>Nom & Prénom *</label><input type="text" id="cust-name" required placeholder="Ex : Sarah Benali" /></div>
