@@ -679,7 +679,7 @@
     function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) sub += p.price * q; } const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked')?.value, cs = document.getElementById("cust-commune"), cg = document.getElementById("commune-group"); let ship = 0; if (type === "akbou") { ship = 0; cg.style.display = "none"; cs.required = false; } else { cg.style.display = "block"; cs.required = true; if (w) ship = (type === "desk" && w.desk !== null) ? w.desk : w.home; } document.getElementById("summary-subtotal").textContent = sub.toLocaleString() + " DA"; document.getElementById("summary-shipping").textContent = ship.toLocaleString() + " DA"; document.getElementById("summary-total").textContent = (sub + ship).toLocaleString() + " DA"; }
     function openCart() { document.getElementById("success-msg").style.display = "none"; renderCartItems(); calculateTotals(); document.getElementById("cart-modal").classList.add("open"); }
     function closeCart() { document.getElementById("cart-modal").classList.remove("open"); }
-    async function submitOrder(e) { e.preventDefault(); const btn = document.getElementById("submit-btn"); btn.disabled = true; btn.textContent = "Envoi en cours..."; const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked').value; let sub = 0; const items = Object.entries(cart).map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); sub += p.price * q; return `${p.brand} ${p.name} (x${q})`; }).join(" + "); let ship = 0, dl = "", addr = ""; if (type === "akbou") { ship = 0; dl = "Main propre Akbou (Bib. Haroun)"; addr = "Akbou - En face bibliothèque Haroun"; } else { ship = (type === "desk") ? w.desk : w.home; dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile"; addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : ""); } const payload = { date: new Date().toLocaleString("fr-DZ"), nom: document.getElementById("cust-name").value, telephone: document.getElementById("cust-phone").value, wilaya: `${w.code} - ${w.name}`, livraison: dl, adresse: addr, produits: items, sousTotal: sub + " DA", fraisLivraison: ship + " DA", total: (sub + ship) + " DA" }; try { if (GOOGLE_SCRIPT_URL.startsWith("https://")) { await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } cart = {}; updateFloatingCart(); renderProducts(); document.getElementById("order-form").style.display = "none"; document.getElementById("cart-items-container").innerHTML = ""; document.getElementById("success-msg").style.display = "block"; } catch (err) { alert("Erreur réseau, réessaie."); } finally { btn.disabled = false; btn.textContent = "Confirmer ma commande (COD)"; } }
+    async function submitOrder(e) { e.preventDefault(); const btn = document.getElementById("submit-btn"); btn.disabled = true; btn.textContent = "Envoi en cours..."; const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked').value; let sub = 0; const items = Object.entries(cart).map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); sub += p.price * q; return `${p.brand} ${p.name} (x${q})`; }).join(" + "); let ship = 0, dl = "", addr = ""; if (type === "akbou") { ship = 0; dl = "Main propre Akbou (Bib. Haroun)"; addr = "Akbou - En face bibliothèque Haroun"; } else { ship = (type === "desk") ? w.desk : w.home; dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile"; addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : ""); } const payload = { date: new Date().toLocaleString("fr-DZ"), itemsList: Object.assign({}, cart), nom: document.getElementById("cust-name").value, telephone: document.getElementById("cust-phone").value, wilaya: `${w.code} - ${w.name}`, livraison: dl, adresse: addr, produits: items, sousTotal: sub + " DA", fraisLivraison: ship + " DA", total: (sub + ship) + " DA" }; try { if (GOOGLE_SCRIPT_URL.startsWith("https://")) { await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } cart = {}; updateFloatingCart(); renderProducts(); document.getElementById("order-form").style.display = "none"; document.getElementById("cart-items-container").innerHTML = ""; document.getElementById("success-msg").style.display = "block"; } catch (err) { alert("Erreur réseau, réessaie."); } finally { btn.disabled = false; btn.textContent = "Confirmer ma commande (COD)"; } }
         let currentCategory = "all";
     function filterCategory(cat, btn) {
       currentCategory = cat;
@@ -799,7 +799,20 @@
     renderProducts();
     initWilayas();
     initRatesTable();
-
+      async function syncLiveStock() {
+      if (!GOOGLE_SCRIPT_URL.startsWith("https://")) return;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const liveStock = await res.json();
+        PRODUCTS.forEach(p => {
+          if (typeof liveStock[p.id] === "number") {
+            p.stock = liveStock[p.id];
+          }
+        });
+        renderProducts();
+      } catch (e) {}
+    }
+    syncLiveStock();
   </script>
 </body>
 </html>
