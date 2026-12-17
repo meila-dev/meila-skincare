@@ -898,15 +898,16 @@
         itemsList: Object.assign({}, cart),
         autoStatus: "CONFIRMÉE ✔️"
       };
-
-      await fetch(GOOGLE_SCRIPT_URL, {
+              fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
+        keepalive: true,
         body: JSON.stringify(payload)
       });
 
       const msg = `Bonjour Meila Skincare, je confirme ma commande (sans appel) :\n• Nom : ${name}\n• Tél : ${phone}\n• Wilaya : ${w.code} - ${w.name}\n• Livraison : ${dl} (${addr})\n• Produits : ${items}\n• Total : ${totalStr}`;
-            window.location.href = "https://whatsapp.com" + waNumber + "&text=" + encodeURIComponent(msg);
+      window.location.href = "https://whatsapp.com" + "/send?phone=" + waNumber + "&text=" + encodeURIComponent(msg);
+      });
       cart = {};
       updateFloatingCart();
       renderProducts();
