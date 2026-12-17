@@ -906,7 +906,7 @@
       });
 
       const msg = `Bonjour Meila Skincare, je confirme ma commande (sans appel) :\n• Nom : ${name}\n• Tél : ${phone}\n• Wilaya : ${w.code} - ${w.name}\n• Livraison : ${dl} (${addr})\n• Produits : ${items}\n• Total : ${totalStr}`;
-      window.location.href = "https://whatsapp.com" + "/send?phone=" + waNumber + "&text=" + encodeURIComponent(msg);
+       window.location.href = "https://whatsapp.com" + "/send?phone=" + waNumber + "&text=" + encodeURIComponent(msg);
       cart = {};
       updateFloatingCart();
       renderProducts();
