@@ -971,11 +971,35 @@
       btn.disabled = false;
       btn.textContent = "Confirmer directement sur WhatsApp (Sans appel)";
     }
-        async function requestRestockAlert(id) {
+        let selectedRestockProduct = null;
+
+    function requestRestockAlert(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      const contact = prompt(`Le soin "${p.brand} ${p.name}" est momentanément épuisé.\n\nEntre ton numéro WhatsApp ou ton e-mail pour être prévenue dès son retour en stock :`);
-      if (!contact || !contact.trim()) return;
+      selectedRestockProduct = p;
+      document.getElementById("restock-prod-name").innerHTML = `Le soin <strong>${p.brand} ${p.name}</strong> est momentanément épuisé.<br>Laisse ton contact pour être prévenue dès son arrivée :`;
+      document.getElementById("restock-contact-input").value = "";
+      document.getElementById("restock-form-wrap").style.display = "block";
+      document.getElementById("restock-success-wrap").style.display = "none";
+      document.getElementById("restock-modal").style.display = "flex";
+    }
+
+    function closeRestockModal() {
+      document.getElementById("restock-modal").style.display = "none";
+    }
+
+    async function submitRestockAlert() {
+      const input = document.getElementById("restock-contact-input");
+      const contact = input.value.trim();
+      if (!contact || !selectedRestockProduct) {
+        input.style.borderColor = "#B91C1C";
+        input.focus();
+        return;
+      }
+      input.style.borderColor = "";
+      const btn = document.getElementById("restock-submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Enregistrement...";
 
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -983,12 +1007,34 @@
         body: JSON.stringify({
           isAlert: true,
           date: new Date().toLocaleString("fr-DZ"),
-          produit: `${p.brand} ${p.name}`,
-          contact: contact.trim()
+          produit: `${selectedRestockProduct.brand} ${selectedRestockProduct.name}`,
+          contact: contact
         })
       });
-      alert("C'est noté ! Nous te préviendrons en priorité dès que ce soin sera de nouveau disponible.");
+
+      document.getElementById("restock-form-wrap").style.display = "none";
+      document.getElementById("restock-success-wrap").style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "M'avertir en priorité";
     }
   </script>
+    <div class="modal-overlay" id="restock-modal" onclick="if(event.target===this) closeRestockModal()">
+    <div class="modal-box" style="max-width:410px; text-align:center; padding:28px 22px;">
+      <button class="close-btn" onclick="closeRestockModal()" style="position:absolute; top:14px; right:16px;">✕</button>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--bordeaux); margin-bottom:6px;">Alerte Retour en Stock</div>
+      <p id="restock-prod-name" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px; line-height:1.45;"></p>
+
+      <div id="restock-form-wrap">
+        <input type="text" id="restock-contact-input" class="search-input" placeholder="Ton numéro WhatsApp ou ton e-mail..." style="border-radius:12px; margin-bottom:12px; text-align:center;" />
+        <button type="button" class="btn-submit" id="restock-submit-btn" onclick="submitRestockAlert()">M'avertir en priorité</button>
+      </div>
+
+      <div id="restock-success-wrap" style="display:none; padding:10px 0;">
+        <div style="color:#1E6F3D; font-weight:600; font-size:0.95rem; margin-bottom:6px;">Demande enregistrée avec succès</div>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Nous t'enverrons un message dès que ce soin sera de nouveau disponible.</p>
+        <button type="button" class="btn-submit" onclick="closeRestockModal()">Fermer</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
