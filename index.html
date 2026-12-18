@@ -823,7 +823,7 @@
         const qty = cart[p.id] || 0;
         const atMax = qty >= p.stock;
         const stockHtml = !available
-          ? `<span class="stock-badge stock-out">Épuisé</span>`
+          ? `<span class="stock-badge stock-out">${p.stock === 0 ? `<button class="btn-add" style="background:transparent; color:var(--bordeaux); border:1.5px solid var(--bordeaux);" onclick="requestRestockAlert('${p.id}')">M'alerter du retour</button>` : `<button class="btn-add" onclick="addToCart('${p.id}')">Ajouter au panier</button>`}</span>`
           : (p.stock <= 3
               ? `<span class="stock-badge stock-in">Plus que ${p.stock} en stock</span>`
               : `<span class="stock-badge stock-in">En stock</span>`);
@@ -970,6 +970,24 @@
       document.getElementById("success-msg").style.display = "block";
       btn.disabled = false;
       btn.textContent = "Confirmer directement sur WhatsApp (Sans appel)";
+    }
+        async function requestRestockAlert(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const contact = prompt(`Le soin "${p.brand} ${p.name}" est momentanément épuisé.\n\nEntre ton numéro WhatsApp ou ton e-mail pour être prévenue dès son retour en stock :`);
+      if (!contact || !contact.trim()) return;
+
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({
+          isAlert: true,
+          date: new Date().toLocaleString("fr-DZ"),
+          produit: `${p.brand} ${p.name}`,
+          contact: contact.trim()
+        })
+      });
+      alert("C'est noté ! Nous te préviendrons en priorité dès que ce soin sera de nouveau disponible.");
     }
   </script>
 </body>
