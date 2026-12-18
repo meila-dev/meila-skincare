@@ -432,6 +432,37 @@
     .search-input { width: 100%; padding: 11px 16px; border: 1.5px solid rgba(90, 18, 32, 0.22); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
     .search-input:focus { border-color: var(--bordeaux); }
     .wilaya-search-box { margin-bottom: 8px; border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; }
+        /* --- HEADER & HERO EDITORIAL MEILA SKINCARE --- */
+    .top-announcement { background: var(--bordeaux); color: #F5EFE6; text-align: center; font-size: 0.76rem; padding: 8px 14px; letter-spacing: 0.6px; }
+    .navbar { position: sticky; top: 0; z-index: 900; background: rgba(245, 239, 230, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(90, 18, 32, 0.1); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--bordeaux); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.3px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-main); font-size: 0.88rem; font-weight: 500; letter-spacing: 0.2px; }
+    .nav-links a:hover { color: var(--bordeaux); }
+    .nav-cart-btn { background: var(--bordeaux); color: #FFFDF9; border: none; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+    .hero-maison { max-width: 1120px; margin: 0 auto; padding: 48px 24px 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: stretch; gap: 32px; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding-right: 12px; }
+    .hero-eyebrow { font-size: 0.74rem; letter-spacing: 2.2px; text-transform: uppercase; color: var(--bordeaux); font-weight: 600; margin-bottom: 14px; }
+    .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: 3.25rem; line-height: 1.05; color: #24070D; font-weight: 700; margin-bottom: 16px; }
+    .hero-desc { font-size: 0.96rem; color: var(--text-muted); line-height: 1.65; max-width: 460px; margin-bottom: 26px; }
+    .hero-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+    .btn-maison-primary { background: var(--bordeaux); color: #FFFDF9; padding: 13px 26px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .btn-maison-outline { background: transparent; color: var(--bordeaux); border: 1.5px solid rgba(90, 18, 32, 0.28); padding: 13px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .hero-trust-line { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid rgba(90, 18, 32, 0.1); padding-top: 16px; }
+
+    .hero-right-card { background: var(--bordeaux); color: #F5EFE6; border-radius: 26px; padding: 36px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 20px 45px rgba(90, 18, 32, 0.16); }
+    .hero-right-card img { width: 145px; height: 145px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(245, 239, 230, 0.35); margin-bottom: 18px; }
+    .hero-card-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-style: italic; color: #FFFDF9; margin-bottom: 6px; }
+    .hero-card-sub { font-size: 0.8rem; color: rgba(245, 239, 230, 0.78); letter-spacing: 0.4px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-maison { grid-template-columns: 1fr; padding: 28px 18px; gap: 22px; }
+      .hero-headline { font-size: 2.35rem; }
+      .hero-right-card { padding: 26px 20px; }
+      .hero-right-card img { width: 115px; height: 115px; }
+    }
   </style>
 </head>
 <body>
@@ -441,15 +472,42 @@
   </div>
 
   <header>
-    <img src="./fulllogo.jpeg" alt="Meila Skincare" style="max-height: 200px; max-width: 90%; width: auto; margin: 0 auto 8px; display: block; border-radius: 14px;" />
-    <div class="brand-tagline">Votre beauté, notre priorité.<br>Skincare • Beauty • Selfcare</div>
-        <div class="trust-strip">
-      <span>Soins 100 % Authentiques</span>
-      <span>•</span>
-      <span>Paiement à la livraison (69 Wilayas)</span>
-      <span>•</span>
-      <span>Expédition rapide 24–48h</span>
+      <div class="top-announcement">SOINS 100 % AUTHENTIQUES • PAIEMENT À LA LIVRAISON • RETRAIT GRATUIT À AKBOU</div>
+
+  <nav class="navbar">
+    <a href="#" class="nav-brand">Meila Skincare</a>
+    <div class="nav-links">
+      <a href="#catalogue">Boutique</a>
+      <a href="#livraison">Tarifs & Livraison</a>
+      <a href="#contact">Nous contacter</a>
     </div>
+    <button class="nav-cart-btn" onclick="openCartModal()">
+      Panier (<span id="nav-cart-count">0</span>)
+    </button>
+  </nav>
+
+  <section class="hero-maison">
+    <div class="hero-left">
+      <div class="hero-eyebrow">K-BEAUTY & DERMOCOSMÉTIQUE</div>
+      <h1 class="hero-headline">L’essentiel d’une peau saine et lumineuse.</h1>
+      <p class="hero-desc">Une sélection pointue de soins originaux choisis pour leur efficacité réelle, livrés chez vous partout en Algérie.</p>
+      <div class="hero-cta-row">
+        <a href="#catalogue" class="btn-maison-primary">Explorer la boutique</a>
+        <a href="#livraison" class="btn-maison-outline">Livraison 69 Wilayas</a>
+      </div>
+      <div class="hero-trust-line">
+        <span>✓ Produits 100 % originaux</span>
+        <span>✓ Paiement à la réception</span>
+        <span>✓ Main propre Akbou offerte</span>
+      </div>
+    </div>
+
+    <div class="hero-right-card">
+      <img src="./favicon.png" alt="Monogramme Meila Skincare" />
+      <div class="hero-card-quote">« Votre beauté, notre priorité. »</div>
+      <div class="hero-card-sub">SÉLECTION AUTHENTIQUE • ALGÉRIE</div>
+    </div>
+  </section>
   </header>
   <main class="container">
         <div class="search-bar-wrap">
