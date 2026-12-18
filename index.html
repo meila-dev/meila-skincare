@@ -455,21 +455,29 @@
     .hero-right-card img { width: 145px; height: 145px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(245, 239, 230, 0.35); margin-bottom: 18px; }
     .hero-card-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-style: italic; color: #FFFDF9; margin-bottom: 6px; }
     .hero-card-sub { font-size: 0.8rem; color: rgba(245, 239, 230, 0.78); letter-spacing: 0.4px; }
-
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .hero-maison { grid-template-columns: 1fr; padding: 28px 18px; gap: 22px; }
-      .hero-headline { font-size: 2.35rem; }
-      .hero-right-card { padding: 26px 20px; }
-      .hero-right-card img {
-      width: 145px;
-      height: 145px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(245, 239, 230, 0.35);
-      margin-top: 0 !important;
-      margin-bottom: 24px !important;
-    }
+      .navbar { padding: 11px 16px; }
+      .nav-brand { font-size: 1.3rem; }
+      .hero-maison { grid-template-columns: 1fr; padding: 20px 16px 16px; gap: 16px; text-align: center; }
+      .hero-left { padding-right: 0; align-items: center; }
+      .hero-eyebrow { font-size: 0.68rem; margin-bottom: 8px; }
+      .hero-headline { font-size: 1.95rem; margin-bottom: 10px; }
+      .hero-desc { font-size: 0.86rem; margin-bottom: 16px; }
+      .hero-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 14px; }
+      .btn-maison-primary, .btn-maison-outline { padding: 10px 8px; font-size: 0.8rem; text-align: center; }
+      .hero-trust-line { justify-content: center; gap: 10px; font-size: 0.72rem; padding-top: 12px; }
+      
+      /* Carte bordeaux compacte horizontale sur mobile */
+      .hero-right-card { flex-direction: row; text-align: left; padding: 14px 18px; border-radius: 18px; gap: 14px; }
+      .hero-right-card img { width: 64px !important; height: 64px !important; margin-bottom: 0 !important; flex-shrink: 0; }
+      .hero-card-quote { font-size: 1.05rem; margin-bottom: 2px; }
+      .hero-card-sub { font-size: 0.68rem; }
+
+      /* Onglets en carrousel horizontal sur 1 seule ligne (plus d'empilement) */
+      .category-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start !important; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+      .category-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { flex-shrink: 0; font-size: 0.8rem; padding: 7px 14px; }
     }
   </style>
 </head>
