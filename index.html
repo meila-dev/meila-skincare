@@ -1018,17 +1018,19 @@
       btn.textContent = "M'avertir en priorité";
     }
   </script>
-         <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
+           <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
     <div class="modal-box" style="max-width:410px; width:92%; background:#FFFDF9; border-radius:18px; position:relative; text-align:center; padding:30px 22px; box-shadow:0 12px 35px rgba(0,0,0,0.22);">
       <button class="close-btn" onclick="closeRestockModal()" style="position:absolute; top:14px; right:16px;">✕</button>
-      <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--bordeaux); margin-bottom:6px;">Alerte Retour en Stock</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--bordeaux); margin-bottom:10px;">Alerte Retour en Stock</div>
+
       <div id="restock-form-wrap">
         <p id="restock-prod-name" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px; line-height:1.45;"></p>
         <input type="text" id="restock-contact-input" class="search-input" placeholder="Ton numéro WhatsApp ou ton e-mail..." style="border-radius:12px; margin-bottom:12px; text-align:center;" />
         <button type="button" class="btn-submit" id="restock-submit-btn" onclick="submitRestockAlert()">M'avertir en priorité</button>
       </div>
+
       <div id="restock-success-wrap" style="display:none; padding:10px 0;">
-        <div style="color:#1E6F3D; font-weight:600; font-size:0.95rem; margin-bottom:6px;">Demande enregistrée avec succès</div>
+        <div style="color:#1E6F3D; font-weight:600; font-size:0.95rem; margin-bottom:6px;">Demande enregistrée avec succès ✨</div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Nous t'enverrons un message dès que ce soin sera de nouveau disponible.</p>
         <button type="button" class="btn-submit" onclick="closeRestockModal()">Fermer</button>
       </div>
