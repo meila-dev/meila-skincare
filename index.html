@@ -9,6 +9,10 @@
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
+    .search-bar-wrap { max-width: 460px; margin: 0 auto 18px; position: relative; }
+    .search-input { width: 100%; padding: 11px 16px; border: 1.5px solid rgba(90, 18, 32, 0.22); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
+    .search-input:focus { border-color: var(--bordeaux); }
+    .wilaya-search-box { margin-bottom: 8px; border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; }
     :root {
       --bg-cream: #FAF8EF;
           :root { --bg-cream: #FAF8EF; }
@@ -473,6 +477,9 @@
       </div>
       <div style="overflow-x:auto;">
         <table class="rates-table">
+              <div class="search-bar-wrap" style="margin-top:12px;">
+      <input type="text" id="rates-search" class="search-input" placeholder="Rechercher votre wilaya (ex: Béjaïa, Alger, 06...)" oninput="filterRatesTable()" />
+    </div>
           <thead><tr><th>Code</th><th>Wilaya</th><th>Bureau (Stop Desk)</th><th>À Domicile</th></tr></thead>
           <tbody id="rates-tbody"></tbody>
         </table>
@@ -536,6 +543,7 @@
       <form id="order-form" onsubmit="submitOrder(event)">
         <div class="form-group"><label>Nom & Prénom *</label><input type="text" id="cust-name" required placeholder="Ex : Sarah Benali" /></div>
         <div class="form-group"><label>Numéro de téléphone *</label><input type="tel" id="cust-phone" required placeholder="Ex : 0550 12 34 56" /></div>
+            <input type="text" id="order-wilaya-search" class="search-input wilaya-search-box" placeholder="Taper le nom ou numéro de wilaya..." oninput="filterOrderWilayas()" />
         <div class="form-group"><label>Wilaya *</label><select id="cust-wilaya" required onchange="updateDeliveryOptions()"><option value="">-- Choisis ta wilaya --</option></select></div>
         <div class="form-group"><label>Mode de livraison *</label>
           <div class="delivery-options">
@@ -802,7 +810,12 @@
     }
 
     function renderProducts() {
-      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => Array.isArray(p.category) ? p.category.includes(currentCategory) : p.category === currentCategory);
+        const query = (document.getElementById("product-search")?.value || "").toLowerCase().trim();
+        const list = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === "all" || (Array.isArray(p.category) ? p.category.includes(currentCategory) : p.category === currentCategory);
+        const matchSearch = !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
       document.getElementById("products-grid").innerHTML = list.map(p => {
         const available = p.stock > 0;
         const qty = cart[p.id] || 0;
@@ -955,6 +968,23 @@
       document.getElementById("success-msg").style.display = "block";
       btn.disabled = false;
       btn.textContent = "Confirmer directement sur WhatsApp (Sans appel)";
+    }
+        function filterRatesTable() {
+      const q = (document.getElementById("rates-search")?.value || "").toLowerCase().trim();
+      document.querySelectorAll(".rates-table tbody tr").forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
+    }
+
+    function filterOrderWilayas() {
+      const q = (document.getElementById("order-wilaya-search")?.value || "").toLowerCase().trim();
+      const sel = document.getElementById("cust-wilaya");
+      const filtered = WILAYAS.filter(w => (`${w.code} ${w.name}`).toLowerCase().includes(q));
+      sel.innerHTML = filtered.map(w => `<option value="${w.code}">${w.code} - ${w.name}</option>`).join("");
+      if (filtered.length > 0) {
+        sel.value = filtered[0].code;
+        calculateTotals();
+      }
     }
   </script>
 </body>
