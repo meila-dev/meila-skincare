@@ -546,7 +546,7 @@
       <form id="order-form" onsubmit="submitOrder(event)">
         <div class="form-group"><label>Nom & Prénom *</label><input type="text" id="cust-name" required placeholder="Ex : Sarah Benali" /></div>
         <div class="form-group"><label>Numéro de téléphone *</label><input type="tel" id="cust-phone" required placeholder="Ex : 0550 12 34 56" /></div>
-        <div class="form-group"><label>Wilaya<select id="cust-wilaya" required onchange="updateDeliveryOptions()"><option value=""></label>-- Choisis ta wilaya --</option></select></div>
+        <div class="form-group"><label>Wilaya<select id="cust-wilaya" required onchange="updateDeliveryOptions()"><option value="">*</label>-- Choisis ta wilaya --</option></select></div>
         <div class="form-group"><label>Mode de livraison *</label>
           <div class="delivery-options">
                         <label class="radio-card" id="opt-desk-card"><span><input type="radio" name="deliveryType" value="desk" checked onchange="calculateTotals()" /> Bureau (Stop Desk Anderson)&nbsp;&nbsp;</span><strong id="price-desk-label">-- DA</strong></label>
