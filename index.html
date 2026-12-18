@@ -454,6 +454,9 @@
       <button class="tab-btn" onclick="filterCategory('imperfections', this)">Anti-Imperfections</button>
       <button class="tab-btn" onclick="filterCategory('reparation', this)">Réparation</button>
       <button class="tab-btn" onclick="filterCategory('livraison', this)">Tarifs & Livraison</button>
+      <button class="tab-btn" onclick="filterCategory('hydratation', this)">Hydratation</button>
+      <button class="tab-btn" onclick="filterCategory('solaire', this)">Protection Solaire</button>
+      <button class="tab-btn" onclick="filterCategory('serums', this)">Sérums</button>
     </div>
     <div id="catalog-section">
       <h2 class="section-title" id="section-title">Nos Soins Authentiques</h2>
@@ -607,9 +610,9 @@
         benefits: "Aide la peau à se régénérer dès 48 heures grâce à un actif réparateur exclusif issu de l'Eau Thermale d'Avène.\n• Apaise dès la première application les rougeurs, les démangeaisons et les sensations d'échauffement.\n• Limite le risque de prolifération des bactéries (grâce au duo Cuivre et Zinc) tout en protégeant la zone fragile contre les frottements.\• Formule sans parfum, haute tolérance, utilisable sur le visage, le corps et les zones intimes externes (nourrissons, enfants, adultes).",
         usage: "• Appliquez 1 à 2 fois par jour sur la zone irritée préalablement nettoyée et séchée, en massant délicatement jusqu'à pénétration.",
         skintype: "Peaux sensibles, irritées, fragilisées ou abîmées (visage et corps)."
-      }
+      },
       {
-        id: "medicube", category: "taches", brand: "Medicube", stock: 3,
+        id: "medicube", category: "category: ["taches", "hydratation"],", brand: "Medicube", stock: 3,
         name: "Medicube Pdrn Pink Collagen Volume Multi Balm 5% (10g)", tag: "Éclat & Taches", price: 4400,
         desc: "Le secret coréen pour un effet « glass skin » instantané en un seul geste. Enrichi en PDRN, collagène et Volufiline (5 %), ce baume nomade repulpe les zones creusées, lisse les ridules et booste l'éclat sans aucun effet collant. À glisser dans son sac pour hydrater et illuminer la peau à tout moment, même par-dessus le maquillage.",
         images: ["./medicube.jpg", "./medicube2.jpg", "./medicube3.jpg", "./medicube4.jpg"],
@@ -772,7 +775,7 @@
     }
 
     function renderProducts() {
-      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
+      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => Array.isArray(p.category) ? p.category.includes(currentCategory) : p.category === currentCategory);
       document.getElementById("products-grid").innerHTML = list.map(p => {
         const available = p.stock > 0;
         const qty = cart[p.id] || 0;
