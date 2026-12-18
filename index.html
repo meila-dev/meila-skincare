@@ -977,10 +977,11 @@
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
       selectedRestockProduct = p;
-      document.getElementById("restock-prod-name").innerHTML = `Le soin <strong>${p.brand} ${p.name}</strong> est momentanément épuisé.<br>Laisse ton contact pour être prévenue dès son arrivée :`;
+      document.getElementById("restock-prod-name").style.display = "block";
+      document.getElementById("restock-prod-name").innerHTML = `Le soin <strong>${p.name}</strong> est momentanément épuisé.<br>Laisse ton contact pour être prévenue dès son arrivée :`;
       document.getElementById("restock-contact-input").value = "";
       document.getElementById("restock-form-wrap").style.display = "block";
-      document.getElementById("restock-prod-name").style.display = "none";
+      document.getElementById("restock-success-wrap").style.display = "none";
       document.getElementById("restock-modal").style.display = "flex";
     }
 
