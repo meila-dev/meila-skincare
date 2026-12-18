@@ -971,23 +971,6 @@
       btn.disabled = false;
       btn.textContent = "Confirmer directement sur WhatsApp (Sans appel)";
     }
-        function filterRatesTable() {
-      const q = (document.getElementById("rates-search")?.value || "").toLowerCase().trim();
-      document.querySelectorAll(".rates-table tbody tr").forEach(row => {
-        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
-      });
-    }
-
-    function filterOrderWilayas() {
-      const q = (document.getElementById("order-wilaya-search")?.value || "").toLowerCase().trim();
-      const sel = document.getElementById("cust-wilaya");
-      const filtered = WILAYAS.filter(w => (`${w.code} ${w.name}`).toLowerCase().includes(q));
-      sel.innerHTML = filtered.map(w => `<option value="${w.code}">${w.code} - ${w.name}</option>`).join("");
-      if (filtered.length > 0) {
-        sel.value = filtered[0].code;
-        calculateTotals();
-      }
-    }
   </script>
 </body>
 </html>
