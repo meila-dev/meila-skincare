@@ -480,7 +480,7 @@
       .tab-btn { flex-shrink: 0; font-size: 0.8rem; padding: 7px 14px; }
     }
         <div class="hero-right-card">
-      <img src="./ms.png" alt="Monogramme Meila Skincare" />
+      <img src="./favicon.png" alt="Monogramme Meila Skincare" />
       <div>
         <div class="hero-card-quote">« Votre beauté, notre priorité. »</div>
         <div class="hero-card-sub">SÉLECTION AUTHENTIQUE • ALGÉRIE</div>
@@ -492,17 +492,19 @@
 <body>
   <header>
       <div class="top-announcement">SOINS 100 % AUTHENTIQUES • PAIEMENT À LA LIVRAISON • RETRAIT GRATUIT À AKBOU</div>
+
   <nav class="navbar">
     <a href="#" class="nav-brand">Meila Skincare</a>
     <div class="nav-links">
       <a href="#catalogue">Boutique</a>
-      <a href="#rates-section">Tarifs & Livraison</a>
-      <a href="#site-footer">Nous contacter</a>
+      <a href="#livraison">Tarifs & Livraison</a>
+      <a href="#contact">Nous contacter</a>
     </div>
-    <button class="nav-cart-btn" onclick="openCart()">
+    <button class="nav-cart-btn" onclick="openCartModal()">
       Panier (<span id="nav-cart-count">0</span>)
     </button>
   </nav>
+
   <section class="hero-maison">
     <div class="hero-left">
       <div class="hero-eyebrow">K-BEAUTY & DERMOCOSMÉTIQUE</div>
@@ -629,25 +631,6 @@
             <label class="radio-card" id="opt-akbou-card" style="display:none;"><span><input type="radio" name="deliveryType" value="akbou" onchange="calculateTotals()" /> Main propre Akbou (en face bibliothèque Haroun)</span><strong>Gratuit (0 DA)</strong></label>
           </div>
         </div>
-              </div>
-
-      <div id="akbou-day-wrap" style="display:none; margin-bottom:14px;">
-        <label style="display:block; font-size:0.85rem; font-weight:600; color:var(--bordeaux); margin-bottom:6px;">Jour et créneau souhaités (En face Bib. Haroun) *</label>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <select id="akbou-day" class="search-input" style="border-radius:10px; padding:10px 12px;">
-            <option value="Samedi">Samedi</option>
-            <option value="Dimanche">Dimanche</option>
-            <option value="Lundi">Lundi</option>
-            <option value="Mardi">Mardi</option>
-            <option value="Mercredi">Mercredi</option>
-            <option value="Jeudi">Jeudi</option>
-          </select>
-          <select id="akbou-slot" class="search-input" style="border-radius:10px; padding:10px 12px;">
-            <option value="Matin">Matin</option>
-            <option value="Après-midi">Après-midi</option>
-          </select>
-        </div>
-      </div>
                 <div class="form-group" id="commune-group">
           <label>Commune *</label>
           <select id="cust-commune" required><option value="">-- Choisis d'abord ta wilaya --</option></select>
@@ -663,7 +646,7 @@
           Confirmer directement sur WhatsApp (Sans appel)
         </button>
       </form>
-      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>Meila Skincare</strong> ! Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
+      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>Meila Skincare</strong> !<br> Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
     </div>
   </div>
   <script>
@@ -858,50 +841,11 @@
       }
       calculateTotals();
     }
-    function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) sub += p.price * q; } const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked')?.value, cs = document.getElementById("cust-commune"), cg = document.getElementById("commune-group"); let ship = 0; const akbouWrap = document.getElementById("akbou-day-wrap"); if (akbouWrap) akbouWrap.style.display = (type === "akbou") ? "block" : "none"; if (type === "akbou") { ship = 0; cg.style.display = "none"; cs.required = false; } else { cg.style.display = "block"; cs.required = true; if (w) ship = (type === "desk" && w.desk !== null) ? w.desk : w.home; } document.getElementById("summary-subtotal").textContent = sub.toLocaleString() + " DA"; document.getElementById("summary-shipping").textContent = ship.toLocaleString() + " DA"; document.getElementById("summary-total").textContent = (sub + ship).toLocaleString() + " DA"; }
+    function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) sub += p.price * q; } const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked')?.value, cs = document.getElementById("cust-commune"), cg = document.getElementById("commune-group"); let ship = 0; if (type === "akbou") { ship = 0; cg.style.display = "none"; cs.required = false; } else { cg.style.display = "block"; cs.required = true; if (w) ship = (type === "desk" && w.desk !== null) ? w.desk : w.home; } document.getElementById("summary-subtotal").textContent = sub.toLocaleString() + " DA"; document.getElementById("summary-shipping").textContent = ship.toLocaleString() + " DA"; document.getElementById("summary-total").textContent = (sub + ship).toLocaleString() + " DA"; }
+    function openCart() { document.getElementById("success-msg").style.display = "none"; renderCartItems(); calculateTotals(); document.getElementById("cart-modal").classList.add("open"); }
     function closeCart() { document.getElementById("cart-modal").classList.remove("open"); }
-    async function submitOrder(e) {
-      e.preventDefault();
-      const btn = document.getElementById("submit-btn");
-      btn.disabled = true;
-      btn.textContent = "Envoi en cours...";
-      const code = document.getElementById("cust-wilaya").value;
-      const w = WILAYAS.find(x => x.code === code);
-      const type = document.querySelector('input[name="deliveryType"]:checked').value;
-      let sub = 0;
-      const items = Object.entries(cart).map(([id, q]) => {
-        const p = PRODUCTS.find(x => x.id === id);
-        sub += p.price * q;
-        return `${p.name} (x${q})`;
-      }).join(" + ");
-      let ship = 0, dl = "", addr = "";
-      if (type === "akbou") {
-        const chosenDay = document.getElementById("akbou-day")?.value || "Samedi";
-        const chosenSlot = document.getElementById("akbou-slot")?.value || "Matin";
-        ship = 0; dl = `Main propre Akbou (${chosenDay} - ${chosenSlot})`; addr = `Akbou - En face bibliothèque Haroun (${chosenDay}, ${chosenSlot})`;
-      } else {
-        ship = (type === "desk") ? w.desk : w.home;
-        dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile";
-        addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
-      }
-      const totalStr = (sub + ship) + " DA";
-      const payload = {
-        date: new Date().toLocaleString("fr-DZ"),
-        nom: document.getElementById("cust-name").value,
-        tel: "'" + document.getElementById("cust-phone").value,
-        wilaya: `${w.code} - ${w.name}`,
-        livraison: dl,
-        adresse: addr,
-        produits: items,
-        total: totalStr,
-        autoStatus: "À CONFIRMER ⏳"
-      };
-      await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
-      cart = {}; saveCart(); renderCartItems(); updateFloatingCart();
-      document.getElementById("success-msg").style.display = "block";
-      btn.disabled = false;
-      btn.textContent = "Confirmer la commande";
-    }
+    async function submitOrder(e) { e.preventDefault(); const btn = document.getElementById("submit-btn"); btn.disabled = true; btn.textContent = "Envoi en cours..."; const code = document.getElementById("cust-wilaya").value, w = WILAYAS.find(x => x.code === code), type = document.querySelector('input[name="deliveryType"]:checked').value; let sub = 0; const items = Object.entries(cart).map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); sub += p.price * q; return `${p.brand} ${p.name} (x${q})`; }).join(" + "); let ship = 0, dl = "", addr = ""; if (type === "akbou") { ship = 0; dl = "Main propre Akbou (Bib. Haroun)"; addr = "Akbou - En face bibliothèque Haroun"; } else { ship = (type === "desk") ? w.desk : w.home; dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile"; addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : ""); } const payload = { date: new Date().toLocaleString("fr-DZ"), itemsList: Object.assign({}, cart), nom: document.getElementById("cust-name").value, telephone: document.getElementById("cust-phone").value, wilaya: `${w.code} - ${w.name}`, livraison: dl, adresse: addr, produits: items, sousTotal: sub + " DA", fraisLivraison: ship + " DA", total: (sub + ship) + " DA" }; try { if (GOOGLE_SCRIPT_URL.startsWith("https://")) { await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } cart = {}; updateFloatingCart(); renderProducts(); document.getElementById("order-form").style.display = "none"; document.getElementById("cart-items-container").innerHTML = ""; document.getElementById("success-msg").style.display = "block"; } catch (err) { alert("Erreur réseau, réessaie."); } finally { btn.disabled = false; btn.textContent = "Confirmer ma commande (COD)"; } }
+        let currentCategory = "all";
     function filterCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -915,6 +859,7 @@
         renderProducts();
       }
     }
+
             function addToCart(id) {
       const p = PRODUCTS.find(x => x.id === id);
       const currentQty = cart[id] || 0;
@@ -942,7 +887,7 @@
       calculateTotals();
       renderProducts();
     }
-    let currentCategory = "all";
+
     function renderProducts() {
         const query = (document.getElementById("product-search")?.value || "").toLowerCase().trim();
         const list = PRODUCTS.filter(p => {
@@ -1038,8 +983,8 @@
       } catch (e) {}
     }
     syncLiveStock();
-        async function submitWhatsAppOrder()
-        { const form = document.getElementById("order-form");
+        async function submitWhatsAppOrder() {
+      const form = document.getElementById("order-form");
       if (!form.reportValidity()) return;
 
       const waNumber = "213555438504";
@@ -1059,14 +1004,16 @@
         sub += p.price * q;
         return `${p.brand} ${p.name} (x${q})`;
       }).join(" + ");
-      let ship = 0, dl = "", addr = ""; if (type === "akbou") {
-        const chosenDay = document.getElementById("akbou-day")?.value || "Samedi";
-        const chosenSlot = document.getElementById("akbou-slot")?.value || "Matin";
-        ship = 0; dl = `Main propre Akbou (${chosenDay} - ${chosenSlot})`; addr = `Akbou - En face bibliothèque Haroun (${chosenDay}, ${chosenSlot})`;} else {
+
+      let ship = 0, dl = "", addr = "";
+      if (type === "akbou") {
+        ship = 0; dl = "Main propre Akbou (Bib. Haroun)"; addr = "Akbou - En face bibliothèque Haroun";
+      } else {
         ship = (type === "desk") ? w.desk : w.home;
         dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile";
         addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
       }
+
       const totalStr = (sub + ship) + " DA";
       const payload = {
         date: new Date().toLocaleString("fr-DZ"),
@@ -1088,6 +1035,7 @@
         keepalive: true,
         body: JSON.stringify(payload)
       });
+
       const msg = `Bonjour Meila Skincare, je confirme ma commande (sans appel) :\n• Nom : ${name}\n• Tél : ${phone}\n• Wilaya : ${w.code} - ${w.name}\n• Livraison : ${dl} (${addr})\n• Produits : ${items}\n• Total : ${totalStr}`;
        window.location.href = "https://" + "api" + "." + "whatsapp" + "." + "com" + "/send?phone=" + waNumber + "&text=" + encodeURIComponent(msg);
       cart = {};
@@ -1099,7 +1047,9 @@
       document.getElementById("success-msg").style.display = "block";
       btn.disabled = false;
       btn.textContent = "Confirmer directement sur WhatsApp (Sans appel)";
+    }
         let selectedRestockProduct = null;
+
     function requestRestockAlert(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
@@ -1114,13 +1064,15 @@
     function closeRestockModal() {
       document.getElementById("restock-modal").style.display = "none";
     }
+
     async function submitRestockAlert() {
       const input = document.getElementById("restock-contact-input");
       const contact = input.value.trim();
       if (!contact || !selectedRestockProduct) {
         input.style.borderColor = "#B91C1C";
         input.focus();
-        return;}
+        return;
+      }
       input.style.borderColor = "";
       const btn = document.getElementById("restock-submit-btn");
       btn.disabled = true;
@@ -1133,14 +1085,17 @@
           isAlert: true,
           date: new Date().toLocaleString("fr-DZ"),
           produit: selectedRestockProduct.name,
-          contact: contact})
+          contact: contact
+        })
       });
+
       document.getElementById("restock-form-wrap").style.display = "none";
       document.getElementById("restock-success-wrap").style.display = "block";
       btn.disabled = false;
-      btn.textContent = "M'avertir en priorité";}
-       </script>
-    <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
+      btn.textContent = "M'avertir en priorité";
+    }
+  </script>
+           <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
     <div class="modal-box" style="max-width:410px; width:92%; background:#FFFDF9; border-radius:18px; position:relative; text-align:center; padding:30px 22px; box-shadow:0 12px 35px rgba(0,0,0,0.22);">
       <button class="close-btn" onclick="closeRestockModal()" style="position:absolute; top:14px; right:16px;">✕</button>
       <div style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:700; color:var(--bordeaux); margin-bottom:10px;">Alerte Retour en Stock</div>
@@ -1150,6 +1105,7 @@
         <input type="text" id="restock-contact-input" class="search-input" placeholder="Ton numéro WhatsApp ou ton e-mail..." style="border-radius:12px; margin-bottom:12px; text-align:center;" />
         <button type="button" class="btn-submit" id="restock-submit-btn" onclick="submitRestockAlert()">M'avertir en priorité</button>
       </div>
+
       <div id="restock-success-wrap" style="display:none; padding:10px 0;">
         <div style="color:#1E6F3D; font-weight:600; font-size:0.95rem; margin-bottom:6px;">Demande enregistrée avec succès!</div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Nous t'enverrons un message dès que ce soin sera de nouveau disponible.</p>
