@@ -555,15 +555,14 @@
         <h3>Option Akbou (Gratuite)</h3>
         <p style="font-size:0.9rem;">Remise en main propre offerte uniquement sur <strong>Akbou</strong>, juste en face de la <strong>bibliothèque Haroun</strong>.</p>
       </div>
-      <div style="overflow-x:auto;">
-        </table>
-              <div class="search-bar-wrap" style="margin-top:12px;">
-      <input type="text" id="rates-search" class="search-input" placeholder="Rechercher votre wilaya (ex: Bejaïa, Alger, 06...)" oninput="filterRatesTable()" />
-    </div>
-          <thead><tr><th>Code</th><th>Wilaya</th><th>Bureau (Stop Desk)</th><th>À Domicile</th></tr></thead>
-          <tbody id="rates-tbody"></tbody>
-          <table class="rates-table"> id="livraison"
+          <div id="livraison" style="overflow-x:auto;">
+      <div class="search-bar-wrap" style="margin-top:12px;">
+        <input type="text" id="rates-search" class="search-input" placeholder="Rechercher votre wilaya (ex: Béjaïa, Alger, 06...)" oninput="filterRatesTable()" />
       </div>
+      <table class="rates-table">
+        <thead><tr><th>Code</th><th>Wilaya</th><th>Bureau (Stop Desk)</th><th>À Domicile</th></tr></thead>
+        <tbody id="rates-tbody"></tbody>
+      </table>
     </div>
     <div class="info-box">
       <h3>Conditions de livraison, contrôle & retour </h3>
