@@ -1039,7 +1039,7 @@
     }
     syncLiveStock();
         async function submitWhatsAppOrder()
-      const form = document.getElementById("order-form");
+        { const form = document.getElementById("order-form");
       if (!form.reportValidity()) return;
 
       const waNumber = "213555438504";
@@ -1066,7 +1066,7 @@
         ship = (type === "desk") ? w.desk : w.home;
         dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile";
         addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
-      }
+      }}
       const totalStr = (sub + ship) + " DA";
       const payload = {
         date: new Date().toLocaleString("fr-DZ"),
