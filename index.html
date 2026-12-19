@@ -1023,7 +1023,7 @@
         sub += p.price * q;
         return `${p.brand} ${p.name} (x${q})`;
       }).join(" + ");
-
+        }
       let ship = 0, dl = "", addr = "";
       if (type === "akbou") {
               const chosenDay = document.getElementById("akbou-day")?.value || "Samedi";
@@ -1086,7 +1086,6 @@
     function closeRestockModal() {
       document.getElementById("restock-modal").style.display = "none";
     }
-
     async function submitRestockAlert() {
       const input = document.getElementById("restock-contact-input");
       const contact = input.value.trim();
