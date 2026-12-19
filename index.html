@@ -942,7 +942,7 @@
       calculateTotals();
       renderProducts();
     }
-
+    let currentCategory = "all";
     function renderProducts() {
         const query = (document.getElementById("product-search")?.value || "").toLowerCase().trim();
         const list = PRODUCTS.filter(p => {
