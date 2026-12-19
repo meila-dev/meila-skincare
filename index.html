@@ -1066,7 +1066,7 @@
         ship = (type === "desk") ? w.desk : w.home;
         dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile";
         addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
-      }}
+      }
       const totalStr = (sub + ship) + " DA";
       const payload = {
         date: new Date().toLocaleString("fr-DZ"),
