@@ -491,24 +491,31 @@
 </head>
 <body>
   <header>
-      <div class="top-announcement">SOINS 100 % AUTHENTIQUES • PAIEMENT À LA LIVRAISON • RETRAIT GRATUIT À AKBOU</div>
+        <div class="top-announcement">SOINS 100 % AUTHENTIQUES • PAIEMENT À LA LIVRAISON • RETRAIT GRATUIT À AKBOU</div>
 
   <nav class="navbar">
-    <a href="#" class="nav-brand">Meila Skincare</a>
-      <nav class="navbar">
-    <a href="#" class="nav-brand">Meila Skincare</a>
-    <button class="nav-cart-btn" onclick="openCart()">
-      Panier (<span id="nav-cart-count">0</span>)
+    <a href="#" class="nav-brand">
+      <img src="./fulllogo.jpeg" alt="Meila Skincare" class="nav-logo-img" />
+    </a>
+        <button class="nav-cart-btn" onclick="openCart()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span>Panier (<span id="nav-cart-count">0</span>)</span>
     </button>
   </nav>
-    
+
   <section class="hero-maison">
     <div class="hero-left">
       <div class="hero-eyebrow">K-BEAUTY & DERMOCOSMÉTIQUE</div>
       <h1 class="hero-headline">L’essentiel d’une peau saine et lumineuse.</h1>
       <p class="hero-desc">Une sélection pointue de soins originaux choisis pour leur efficacité réelle, livrés chez vous partout en Algérie.</p>
       <div class="hero-cta-row">
-        <a href="#catalogue" class="btn-maison-primary">Explorer la boutique</a>
+        <a href="#catalogue" class="btn-maison-primary" onclick="filterCategory('all', document.querySelector('.tab-btn'))">Explorer la boutique</a>
+        <button type="button" class="btn-maison-outline" onclick="openRatesTab()">Tarifs & Livraison</button>
+        <a href="#contact" class="btn-maison-outline">Nous contacter</a>
       </div>
       <div class="hero-trust-line">
         <span>✓ Produits 100 % originaux</span>
@@ -516,11 +523,12 @@
         <span>✓ Main propre Akbou offerte</span>
       </div>
     </div>
-
     <div class="hero-right-card">
       <img src="./ms.png" alt="Monogramme Meila Skincare" />
-      <div class="hero-card-quote"><br>« Votre beauté, notre priorité. »</div>
-      <div class="hero-card-sub">SÉLECTION AUTHENTIQUE • ALGÉRIE</div>
+      <div>
+        <div class="hero-card-quote">« Votre beauté, notre priorité. »</div>
+        <div class="hero-card-sub">SÉLECTION AUTHENTIQUE • ALGÉRIE</div>
+      </div>
     </div>
   </section>
   </header>
@@ -536,7 +544,7 @@
       <button class="tab-btn" onclick="filterCategory('hydratation', this)">Hydratation</button>
       <button class="tab-btn" onclick="filterCategory('solaire', this)">Protection Solaire</button>
       <button class="tab-btn" onclick="filterCategory('serums', this)">Sérums</button>
-      <button class="tab-btn" onclick="filterCategory('livraison', this)">Tarifs & Livraison</button>
+  
     </div>
     <div id="catalog-section">
       <h2 class="section-title" id="section-title">Nos Soins Authentiques</h2>
@@ -1092,6 +1100,15 @@
       document.querySelectorAll("#rates-tbody tr").forEach(row => {
         row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
       });
+    }
+        function openRatesTab() {
+      const cat = document.getElementById("catalog-section");
+      const del = document.getElementById("delivery-section");
+      if (cat) cat.style.display = "none";
+      if (del) {
+        del.style.display = "block";
+        del.scrollIntoView({ behavior: "smooth" });
+      }
     }
   </script>
            <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
