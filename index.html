@@ -1120,8 +1120,7 @@
       if (!contact || !selectedRestockProduct) {
         input.style.borderColor = "#B91C1C";
         input.focus();
-        return;
-      }
+        return;}
       input.style.borderColor = "";
       const btn = document.getElementById("restock-submit-btn");
       btn.disabled = true;
@@ -1134,15 +1133,13 @@
           isAlert: true,
           date: new Date().toLocaleString("fr-DZ"),
           produit: selectedRestockProduct.name,
-          contact: contact
-        })
+          contact: contact})
       });
       document.getElementById("restock-form-wrap").style.display = "none";
       document.getElementById("restock-success-wrap").style.display = "block";
       btn.disabled = false;
-      btn.textContent = "M'avertir en priorité";
-    }
-  </script>
+      btn.textContent = "M'avertir en priorité";}
+       </script>
     <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
     <div class="modal-box" style="max-width:410px; width:92%; background:#FFFDF9; border-radius:18px; position:relative; text-align:center; padding:30px 22px; box-shadow:0 12px 35px rgba(0,0,0,0.22);">
       <button class="close-btn" onclick="closeRestockModal()" style="position:absolute; top:14px; right:16px;">✕</button>
@@ -1153,7 +1150,6 @@
         <input type="text" id="restock-contact-input" class="search-input" placeholder="Ton numéro WhatsApp ou ton e-mail..." style="border-radius:12px; margin-bottom:12px; text-align:center;" />
         <button type="button" class="btn-submit" id="restock-submit-btn" onclick="submitRestockAlert()">M'avertir en priorité</button>
       </div>
-
       <div id="restock-success-wrap" style="display:none; padding:10px 0;">
         <div style="color:#1E6F3D; font-weight:600; font-size:0.95rem; margin-bottom:6px;">Demande enregistrée avec succès!</div>
         <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Nous t'enverrons un message dès que ce soin sera de nouveau disponible.</p>
