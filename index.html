@@ -495,16 +495,13 @@
 
   <nav class="navbar">
     <a href="#" class="nav-brand">Meila Skincare</a>
-    <div class="nav-links">
-      <a href="#catalogue">Boutique</a>
-      <a href="#rates-section" onclick="document.querySelector('[onclick*=\'rates\']')?.click()">Tarifs & Livraison</a>
-      <a href="#contact">Nous contacter</a>
-    </div>
-   <button class="nav-cart-btn" onclick="openCart()">
-  Panier (<span id="nav-cart-count">0</span>)
-</button>
+      <nav class="navbar">
+    <a href="#" class="nav-brand">Meila Skincare</a>
+    <button class="nav-cart-btn" onclick="openCart()">
+      Panier (<span id="nav-cart-count">0</span>)
+    </button>
   </nav>
-
+    
   <section class="hero-maison">
     <div class="hero-left">
       <div class="hero-eyebrow">K-BEAUTY & DERMOCOSMÉTIQUE</div>
@@ -512,7 +509,6 @@
       <p class="hero-desc">Une sélection pointue de soins originaux choisis pour leur efficacité réelle, livrés chez vous partout en Algérie.</p>
       <div class="hero-cta-row">
         <a href="#catalogue" class="btn-maison-primary">Explorer la boutique</a>
-        <a href="#Livraison" class="btn-maison-outline">Livraison 69 Wilayas</a>
       </div>
       <div class="hero-trust-line">
         <span>✓ Produits 100 % originaux</span>
@@ -1086,11 +1082,16 @@
           contact: contact
         })
       });
-
       document.getElementById("restock-form-wrap").style.display = "none";
       document.getElementById("restock-success-wrap").style.display = "block";
       btn.disabled = false;
       btn.textContent = "M'avertir en priorité";
+    }
+        function filterRatesTable() {
+      const q = (document.getElementById("rates-search")?.value || "").toLowerCase().trim();
+      document.querySelectorAll("#rates-tbody tr").forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? "" : "none";
+      });
     }
   </script>
            <div class="modal-overlay" id="restock-modal" style="z-index:2000;" onclick="if(event.target===this) closeRestockModal()">
