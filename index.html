@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meila Skincare — Your beauty, our priority</title>
+  <title>DÉSIRÉ — Your beauty, our priority</title>
   <link rel="icon" type="image/png" href="./favicon.jpeg" />
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -432,7 +432,7 @@
     .search-input { width: 100%; padding: 11px 16px; border: 1.5px solid rgba(90, 18, 32, 0.22); border-radius: 999px; background: var(--bg-card); color: var(--text-main); font-size: 0.9rem; outline: none; transition: border-color 0.2s; }
     .search-input:focus { border-color: var(--bordeaux); }
     .wilaya-search-box { margin-bottom: 8px; border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; }
-        /* --- HEADER & HERO EDITORIAL MEILA SKINCARE --- */
+        /* --- HEADER & HERO EDITORIAL DÉSIRÉ --- */
     .top-announcement { background: var(--bordeaux); color: #F5EFE6; text-align: center; font-size: 0.76rem; padding: 8px 14px; letter-spacing: 0.6px; }
     .navbar { position: sticky; top: 0; z-index: 900; background: rgba(245, 239, 230, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(90, 18, 32, 0.1); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
     .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--bordeaux); font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.3px; }
@@ -580,7 +580,7 @@
     </div>
   </main>
  <footer class="site-footer" id="contact">
-    <div class="footer-brand">Meila Skincare</div>
+    <div class="footer-brand">DÉSIRÉ</div>
     <div class="footer-sub">Votre beauté, notre priorité<br>Akbou, Bejaïa</div>
     <div class="footer-socials">
       <a href="https://www.tiktok.com/@meilaofficiel" target="_blank" class="footer-link">TikTok</a>
@@ -589,7 +589,7 @@
     </div>
     <div class="footer-copy">
       Livraison 69 Wilayas via Anderson E-commerce Logistics • Remise en main propre offerte à Akbou (Bibliothèque Haroun)<br>
-      © 2026 Meila Skincare. Tous droits réservés.
+      © 2026 DÉSIRÉ. Tous droits réservés.
     </div>
                <div style="margin-top:10px; font-size:0.78rem; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
       <a href="javascript:void(0)" onclick="document.getElementById('cgv-modal').classList.add('open')" style="color:#F5EFE6; text-decoration:underline; opacity:0.85;">Conditions Générales de Vente</a>
@@ -671,7 +671,7 @@
           Confirmer directement sur WhatsApp (Sans appel)
         </button>
       </form>
-      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>Meila Skincare</strong> !<br> Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
+      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>DÉSIRÉ</strong> !<br> Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
     </div>
   </div>
   <script>
@@ -1062,7 +1062,7 @@
         body: JSON.stringify(payload)
       });
 
-      const msg = `Bonjour Meila Skincare, je confirme ma commande (sans appel) :\n• Nom : ${name}\n• Tél : ${phone}\n• Wilaya : ${w.code} - ${w.name}\n• Livraison : ${dl} (${addr})\n• Produits : ${items}\n• Total : ${totalStr}`;
+      const msg = `Bonjour, je confirme ma commande (sans appel) :\n• Nom : ${name}\n• Tél : ${phone}\n• Wilaya : ${w.code} - ${w.name}\n• Livraison : ${dl} (${addr})\n• Produits : ${items}\n• Total : ${totalStr}`;
        window.location.href = "https://" + "api" + "." + "whatsapp" + "." + "com" + "/send?phone=" + waNumber + "&text=" + encodeURIComponent(msg);
       cart = {};
       updateFloatingCart();
@@ -1163,7 +1163,7 @@
         <button onclick="document.getElementById('privacy-modal').classList.remove('open')" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--bordeaux);">×</button>
       </div>
 
-      <p><strong>Meila Skincare (Akbou, Béjaïa, Algérie)</strong> respecte votre vie privée. Cette notice vous informe sur la manière dont vos données sont recueillies et protégées lors de vos commandes, conformément à la <strong>loi algérienne n° 18-07 du 10 juin 2018</strong> relative à la protection des personnes physiques dans le traitement des données à caractère personnel.</p>
+      <p><strong>DÉSIRÉ (Akbou, Béjaïa, Algérie)</strong> respecte votre vie privée. Cette notice vous informe sur la manière dont vos données sont recueillies et protégées lors de vos commandes, conformément à la <strong>loi algérienne n° 18-07 du 10 juin 2018</strong> relative à la protection des personnes physiques dans le traitement des données à caractère personnel.</p>
 
       <h4 style="color:var(--bordeaux); margin:14px 0 4px;">1. Données collectées</h4>
       <p>Uniquement les informations que vous saisissez volontairement lors d’une commande ou d’une alerte retour en stock : <strong>nom, prénom, numéro de téléphone, wilaya, commune, adresse de livraison</strong> et contact d’alerte (WhatsApp ou adresse e-mail).</p>
@@ -1172,7 +1172,7 @@
       <p>Vos données servent uniquement à confirmer votre commande, organiser votre remise en main propre à Akbou ou l’expédition de votre colis partout en Algérie, et vous informer de la disponibilité d’un soin. <strong>Elles ne sont jamais vendues, louées ni utilisées à des fins de prospection publicitaire.</strong></p>
 
       <h4 style="color:var(--bordeaux); margin:14px 0 4px;">3. Destinataires & Sécurité</h4>
-      <p>Seule la responsable de <strong>Meila Skincare</strong> et, pour les livraisons hors Akbou, notre partenaire de livraison chargé d’acheminer votre colis ont accès aux informations nécessaires à la livraison. Notre boutique utilise le protocole chiffré <strong>HTTPS / SSL</strong> et vos données sont stockées dans un espace sécurisé à accès restreint.</p>
+      <p>Seule la responsable de <strong>DÉSIRÉ</strong> et, pour les livraisons hors Akbou, notre partenaire de livraison chargé d’acheminer votre colis ont accès aux informations nécessaires à la livraison. Notre boutique utilise le protocole chiffré <strong>HTTPS / SSL</strong> et vos données sont stockées dans un espace sécurisé à accès restreint.</p>
 
       <h4 style="color:var(--bordeaux); margin:14px 0 4px;">4. Durée de conservation & Vos droits</h4>
       <p>Vos données sont conservées uniquement pendant la durée nécessaire au traitement et au suivi de votre commande. Conformément à la loi n° 18-07, vous disposez d’un droit d’accès, de rectification et de suppression gratuite de vos données sous 10 jours en nous contactant sur <strong>WhatsApp</strong> ou via <strong>@meilaofficiel</strong>.</p>
@@ -1188,13 +1188,13 @@
         <button onclick="document.getElementById('cgv-modal').classList.remove('open')" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--bordeaux);">×</button>
       </div>
 
-      <p>Les présentes Conditions Générales de Vente (CGV) régissent les ventes de soins cosmétiques conclues sur la boutique en ligne <strong>Meila Skincare</strong> (Akbou, Béjaïa, Algérie) auprès de clients particuliers résidant en Algérie, conformément à la <strong>loi algérienne n° 18-05 du 10 mai 2018</strong> relative au commerce électronique. Toute validation de commande vaut acceptation sans réserve des présentes conditions.</p>
+      <p>Les présentes Conditions Générales de Vente (CGV) régissent les ventes de soins cosmétiques conclues sur la boutique en ligne <strong>DÉSIRÉ</strong> (Akbou, Béjaïa, Algérie) auprès de clients particuliers résidant en Algérie, conformément à la <strong>loi algérienne n° 18-05 du 10 mai 2018</strong> relative au commerce électronique. Toute validation de commande vaut acceptation sans réserve des présentes conditions.</p>
 
       <h4 style="color:var(--bordeaux); margin:12px 0 4px;">Article 1 – Produits & Authenticité</h4>
-      <p><strong>Meila Skincare</strong> propose une sélection de soins dermocosmétiques et K-Beauty <strong>100 % authentiques</strong>, dans la limite des stocks disponibles. Chaque produit est accompagné d’un descriptif présentant ses caractéristiques essentielles. La revente commerciale non autorisée des produits achetés sur le site est interdite.</p>
+      <p><strong>DÉSIRÉ</strong> propose une sélection de soins dermocosmétiques et K-Beauty <strong>100 % authentiques</strong>, dans la limite des stocks disponibles. Chaque produit est accompagné d’un descriptif présentant ses caractéristiques essentielles. La revente commerciale non autorisée des produits achetés sur le site est interdite.</p>
 
       <h4 style="color:var(--bordeaux); margin:12px 0 4px;">Article 2 – Commandes & Confirmation</h4>
-      <p>Avant de valider sa commande, le Client vérifie le détail de son panier, ses coordonnées et le montant total. La commande est confirmée par appel téléphonique ou via <strong>WhatsApp</strong> avant expédition. <strong>Meila Skincare</strong> se réserve le droit d’annuler ou de refuser toute commande en cas de coordonnées incomplètes, d’injoignabilité répétée ou d’antécédents de colis non réceptionnés sans motif légitime.</p>
+      <p>Avant de valider sa commande, le Client vérifie le détail de son panier, ses coordonnées et le montant total. La commande est confirmée par appel téléphonique ou via <strong>WhatsApp</strong> avant expédition. <strong>DÉSIRÉ</strong> se réserve le droit d’annuler ou de refuser toute commande en cas de coordonnées incomplètes, d’injoignabilité répétée ou d’antécédents de colis non réceptionnés sans motif légitime.</p>
 
       <h4 style="color:var(--bordeaux); margin:12px 0 4px;">Article 3 – Prix & Paiement à la livraison</h4>
       <p>Les prix sont affichés en <strong>Dinars Algériens (DA)</strong>. Les frais de livraison s’ajoutent au sous-total selon la wilaya et le mode choisi, et sont affichés clairement avant validation. Le règlement s’effectue exclusivement <strong>en espèces à la livraison</strong> (auprès du livreur ou lors de la remise en main propre à Akbou). Aucune donnée bancaire n’est collectée sur le site.</p>
@@ -1206,7 +1206,7 @@
       <p>Le Client est tenu de vérifier l’état et la conformité de son colis dès la réception en présence du livreur et de refuser tout colis ouvert ou endommagé. Conformément à la loi n° 18-05, le Client dispose d’un délai de <strong>4 jours</strong> à compter de la livraison pour exercer son droit de rétractation ou signaler une non-conformité (sur présentation d’une vidéo d’ouverture du colis). <strong>Pour des raisons strictes d’hygiène et de sécurité sanitaire, aucun soin cosmétique ouvert, descellé ou utilisé ne pourra être repris ni échangé.</strong> Les frais de retour en cas de rétractation restent à la charge du Client.</p>
 
       <h4 style="color:var(--bordeaux); margin:12px 0 4px;">Article 6 – Propriété intellectuelle & Données personnelles</h4>
-      <p>L’ensemble des logos, visuels, textes et éléments graphiques du site sont la propriété exclusive de <strong>Meila Skincare</strong>. Le traitement des données personnelles est régi par notre <strong>Politique de confidentialité</strong> conformément à la loi n° 18-07.</p>
+      <p>L’ensemble des logos, visuels, textes et éléments graphiques du site sont la propriété exclusive de <strong>DÉSIRÉ</strong>. Le traitement des données personnelles est régi par notre <strong>Politique de confidentialité</strong> conformément à la loi n° 18-07.</p>
 
       <h4 style="color:var(--bordeaux); margin:12px 0 4px;">Article 7 – Loi applicable</h4>
       <p>Les présentes CGV sont soumises au droit algérien. En cas de litige, une solution amiable sera recherchée en priorité avant toute saisine des juridictions compétentes.</p>
