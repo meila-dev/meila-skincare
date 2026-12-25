@@ -1288,16 +1288,21 @@
     const flyer = document.createElement('div');
     Object.assign(flyer.style, {
       position: 'fixed',
-      left: r.left + 'px',
-      top: r.top + 'px',
-      width: r.width + 'px',
-      height: r.height + 'px',
+      left: (r.left + r.width / 2 - 55) + 'px',
+      top: (r.top + r.height / 2 - 55) + 'px',
+      width: '110px',
+      height: '110px',
+      borderRadius: '50%',
+      background: '#FFFFFF',
+      border: '2px solid #D4AF37',
+      padding: '12px',
+      boxSizing: 'border-box',
+      boxShadow: '0 16px 32px rgba(0, 0, 0, 0.5)',
       zIndex: '999999',
       pointerEvents: 'none',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'center',
-      background: 'transparent'
+      justifyContent: 'center'
     });
 
     const pic = document.createElement('img');
@@ -1305,10 +1310,7 @@
     Object.assign(pic.style, {
       width: '100%',
       height: '100%',
-      objectFit: 'contain',
-      background: 'transparent',
-      mixBlendMode: 'multiply',
-      filter: 'drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55)) contrast(1.06)'
+      objectFit: 'contain'
     });
     flyer.appendChild(pic);
     document.body.appendChild(flyer);
@@ -1317,12 +1319,12 @@
     const endY = (window.innerHeight - 45) - (r.top + r.height / 2);
 
     const anim = flyer.animate([
-      { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
-      { transform: 'translate(0px, -22px) scale(1.18)', opacity: 1, offset: 0.22 },
-      { transform: `translate(${endX}px, ${endY}px) scale(0.32)`, opacity: 0.95, offset: 0.9 },
+      { transform: 'translate(0px, 0px) scale(0.85)', opacity: 1 },
+      { transform: 'translate(0px, -20px) scale(1.1)', opacity: 1, offset: 0.22 },
+      { transform: `translate(${endX}px, ${endY}px) scale(0.35)`, opacity: 0.95, offset: 0.9 },
       { transform: `translate(${endX}px, ${endY}px) scale(0.15)`, opacity: 0 }
     ], {
-      duration: 1450,
+      duration: 1350,
       easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
     });
 
