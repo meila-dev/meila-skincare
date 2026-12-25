@@ -527,6 +527,21 @@
     background: #F5EFE6 !important;
     color: #5A1220 !important;
     border: 1px solid rgba(90, 18, 32, 0.15) !important;
+      .product-card div span:first-child,
+  .product-card [class*="badge"]:first-child,
+  .product-card [class*="tag"]:first-child {
+    background: #F5EFE6 !important;
+    color: #5A1220 !important;
+    border: 1px solid rgba(90, 18, 32, 0.15) !important;
+  }
+  footer, .site-footer {
+    background: #2B070E !important;
+    color: #F5EFE6 !important;
+    border-top: 1px solid rgba(212, 175, 55, 0.3) !important;
+  }
+  footer h3, .site-footer h3, .footer-brand { color: #E6C875 !important; }
+  footer p, .site-footer p, footer span, .site-footer span { color: rgba(245, 239, 230, 0.82) !important; }
+  footer a, .site-footer a { color: #F5EFE6 !important; border-color: rgba(212, 175, 55, 0.45) !important; }
   }
 </style>
 </head>
@@ -617,46 +632,6 @@
       </ul>
     </div>
   </main>
-    /* 1. Rétablir les badges catégories sur les photos (fond crème + texte bordeaux) */
-  .badge-cat, .cat-badge, .product-cat, .card-badge-cat {
-    background: #F5EFE6 !important;
-    color: #5A1220 !important;
-    border: 1px solid rgba(90, 18, 32, 0.15) !important;
-  }
-
-  /* 2. Rétablir le texte crème & doré dans le footer en bas de page */
-  footer, .site-footer {
-    background: #2B070E !important;
-    color: #F5EFE6 !important;
-    border-top: 1px solid rgba(212, 175, 55, 0.3) !important;
-  }
-  footer h3, .site-footer h3, .footer-brand {
-    color: #E6C875 !important;
-  }
-  footer p, .site-footer p, footer span, .site-footer span {
-    color: rgba(245, 239, 230, 0.82) !important;
-  }
-  footer a, .site-footer a {
-    color: #F5EFE6 !important;
-    border-color: rgba(212, 175, 55, 0.45) !important;
-  }
- <footer class="site-footer" id="contact">
-    <div class="footer-brand">DÉSIRÉ</div>
-    <div class="footer-sub">Votre beauté, notre priorité<br>Akbou, Bejaïa</div>
-    <div class="footer-socials">
-      <a href="https://www.tiktok.com/@meilaofficiel" target="_blank" class="footer-link">TikTok</a>
-      <a href="https://instagram.com/desireeditions" target="_blank" class="footer-link">Instagram</a>
-      <a href="https://wa.me/message/UB3DRNYJ3F4BP1" target="_blank" class="footer-link">WhatsApp</a>
-    </div>
-    <div class="footer-copy">
-      Livraison 69 Wilayas via Anderson E-commerce Logistics • Remise en main propre offerte à Akbou (Bibliothèque Haroun)<br>
-      © 2026 DÉSIRÉ. Tous droits réservés.
-    </div>
-               <div style="margin-top:10px; font-size:0.78rem; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
-      <a href="javascript:void(0)" onclick="document.getElementById('cgv-modal').classList.add('open')" style="color:#F5EFE6; text-decoration:underline; opacity:0.85;">Conditions Générales de Vente</a>
-      <span style="opacity:0.5;">•</span>
-      <a href="javascript:void(0)" onclick="document.getElementById('privacy-modal').classList.add('open')" style="color:#F5EFE6; text-decoration:underline; opacity:0.85;">Politique de confidentialité</a>
-    </div>
   </footer>
   <!-- Modale Fiche Produit Détaillée -->
   <div class="modal-overlay" id="detail-modal">
