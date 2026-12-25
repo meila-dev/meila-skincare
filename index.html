@@ -1276,7 +1276,7 @@
       <p>Les présentes CGV sont soumises au droit algérien. En cas de litige, une solution amiable sera recherchée en priorité avant toute saisine des juridictions compétentes.</p>
     </div>
   </div>
-<script>
+  <script>
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (!btn || !btn.textContent.toLowerCase().includes('ajouter')) return;
@@ -1288,7 +1288,7 @@
     const clone = img.cloneNode(true);
     Object.assign(clone.style, {
       position: 'fixed', left: r.left + 'px', top: r.top + 'px',
-      width: '120px', height: '120px', objectFit: 'contain',
+      width: '125px', height: '125px', objectFit: 'contain',
       zIndex: '99999', pointerEvents: 'none',
       transition: 'all 1.4s cubic-bezier(0.22, 1, 0.36, 1)', opacity: '1'
     });
