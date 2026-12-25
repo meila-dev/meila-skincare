@@ -489,6 +489,41 @@
       .tab-btn { flex-shrink: 0; font-size: 0.8rem; padding: 7px 14px; }
     }
   </style>
+  body {
+    background: linear-gradient(180deg, #3A0912 0%, #4E0E1B 40%, #3A0912 100%) !important;
+    color: #F5EFE6 !important;
+  }
+  .section-title {
+    color: #F7F1E8 !important;
+  }
+  .section-desc {
+    color: rgba(245, 239, 230, 0.78) !important;
+  }
+  .search-input {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    color: #F5EFE6 !important;
+  }
+  .search-input::placeholder {
+    color: rgba(245, 239, 230, 0.6) !important;
+  }
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #F5EFE6 !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #E6C875 0%, #C5A059 100%) !important;
+    color: #2B070E !important;
+    border-color: #E6C875 !important;
+    font-weight: 600 !important;
+  }
+  .product-card {
+    background: #FDFBF7 !important;
+    border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28) !important;
+  }
+  <style>
 </head>
 <body>
 <header style="background: radial-gradient(circle at 50% 25%, #651424 0%, #3A0912 100%) !important; color: #F5EFE6 !important; border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;">
@@ -669,7 +704,7 @@
           Confirmer directement sur WhatsApp (Sans appel)
         </button>
       </form>
-      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande ♡</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Ta commande a bien été enregistrée chez <strong>DÉSIRÉ</strong> !<br> Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
+      <div class="success-msg" id="success-msg"><h4>Merci pour ta commande !</h4><p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Elle a bien été enregistrée chez <strong>DÉSIRÉ</strong> !<br> Nous te contacterons très vite par téléphone pour confirmer l'expédition.</p><button class="btn-add" onclick="closeCart()">Continuer ma visite</button></div>
     </div>
   </div>
   <script>
@@ -825,7 +860,7 @@
     function addToCart(id) { const p = PRODUCTS.find(x => x.id === id); if (!p || p.inStock === false) return; cart[id] = (cart[id] || 0) + 1; updateFloatingCart(); renderProducts(); }
     function changeQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; renderCartItems(); updateFloatingCart(); calculateTotals(); renderProducts(); }
     function updateFloatingCart() { let c = 0, t = 0; for (const [id, q] of Object.entries(cart)) { const p = PRODUCTS.find(x => x.id === id); if (p) { c += q; t += p.price * q; } } document.getElementById("cart-count").textContent = c; if (document.getElementById("nav-cart-count")) document.getElementById("nav-cart-count").textContent = c; document.getElementById("cart-btn-total").textContent = t.toLocaleString() + " DA"; }
-    function renderCartItems() { const c = document.getElementById("cart-items-container"), e = Object.entries(cart); if (e.length === 0) { c.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin:16px 0;">Ton panier est vide. Ajoute un soin pour commander ♡</p>`; document.getElementById("order-form").style.display = "none"; return; } document.getElementById("order-form").style.display = "block"; c.innerHTML = e.map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); return `<div class="cart-item"><div><strong>${p.brand} — ${p.name}</strong><br/><span style="color:var(--text-muted);">${p.price.toLocaleString()} DA × ${q}</span></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty('${id}', -1)">-</button><span>${q}</span><button type="button" class="qty-btn" onclick="changeQty('${id}', 1)">+</button></div></div>`; }).join(""); }
+    function renderCartItems() { const c = document.getElementById("cart-items-container"), e = Object.entries(cart); if (e.length === 0) { c.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin:16px 0;">Ton panier est vide. Ajoute un soin pour commander.</p>`; document.getElementById("order-form").style.display = "none"; return; } document.getElementById("order-form").style.display = "block"; c.innerHTML = e.map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); return `<div class="cart-item"><div><strong>${p.brand} — ${p.name}</strong><br/><span style="color:var(--text-muted);">${p.price.toLocaleString()} DA × ${q}</span></div><div class="qty-controls"><button type="button" class="qty-btn" onclick="changeQty('${id}', -1)">-</button><span>${q}</span><button type="button" class="qty-btn" onclick="changeQty('${id}', 1)">+</button></div></div>`; }).join(""); }
              function updateDeliveryOptions() {
       const code = document.getElementById("cust-wilaya").value;
       const w = WILAYAS.find(x => x.code === code);
