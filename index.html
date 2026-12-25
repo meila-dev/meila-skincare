@@ -1284,59 +1284,67 @@
     const card = btn.closest('.product-card') || btn.closest('[class*="card"]');
     if (!card) return;
 
-    // Cible le panier flottant en bas s'il est visible, sinon le panier du haut
-    const topCart = document.querySelector('.nav-cart-btn');
-    const bottomCart = document.querySelector('[class*="floating"], [id*="floating"]');
-    const cartTarget = (bottomCart && bottomCart.offsetParent !== null) ? bottomCart : topCart;
-    if (!cartTarget) return;
+    // On attend 30ms pour laisser la barre du panier du bas apparaître si le panier était vide
+    setTimeout(() => {
+      const allButtons = Array.from(document.querySelectorAll('button, a, div'));
+      const bottomCart = allButtons.find(el => {
+        const rect = el.getBoundingClientRect();
+        const txt = (el.textContent || '').toLowerCase();
+        return rect.top > window.innerHeight * 0.65 &&
+               rect.width > 80 && rect.height > 28 &&
+               (txt.includes('panier') || el.id.toLowerCase().includes('cart') || (el.className && el.className.toString().toLowerCase().includes('cart')));
+      });
 
-    const img = card.querySelector('img');
-    const imgBox = img || card.querySelector('[class*="img"], [class*="media"], div');
-    const rect = imgBox.getBoundingClientRect();
-    const cartRect = cartTarget.getBoundingClientRect();
+      const cartTarget = bottomCart || document.querySelector('.nav-cart-btn');
+      if (!cartTarget) return;
 
-    const clone = img ? img.cloneNode(true) : document.createElement('div');
-    if (!img) {
-      clone.style.background = '#D4AF37';
-      clone.style.boxShadow = '0 0 16px rgba(212,175,55,0.8)';
-    }
+      const img = card.querySelector('img');
+      const imgBox = img || card.querySelector('[class*="img"], [class*="media"], div');
+      const rect = imgBox.getBoundingClientRect();
+      const cartRect = cartTarget.getBoundingClientRect();
 
-    Object.assign(clone.style, {
-      position: 'fixed',
-      left: (img ? rect.left : rect.left + rect.width / 2 - 15) + 'px',
-      top: (img ? rect.top : rect.top + rect.height / 2 - 15) + 'px',
-      width: (img ? rect.width : 30) + 'px',
-      height: (img ? rect.height : 30) + 'px',
-      objectFit: 'contain',
-      zIndex: '99999',
-      pointerEvents: 'none',
-      borderRadius: '50%',
-      transition: 'all 0.75s cubic-bezier(0.22, 1, 0.36, 1)',
-      opacity: '0.95'
-    });
-    document.body.appendChild(clone);
+      const clone = img ? img.cloneNode(true) : document.createElement('div');
+      if (!img) {
+        clone.style.background = '#D4AF37';
+        clone.style.boxShadow = '0 0 18px rgba(212,175,55,0.85)';
+      }
 
-    requestAnimationFrame(() => {
+      Object.assign(clone.style, {
+        position: 'fixed',
+        left: (img ? rect.left : rect.left + rect.width / 2 - 16) + 'px',
+        top: (img ? rect.top : rect.top + rect.height / 2 - 16) + 'px',
+        width: (img ? rect.width : 32) + 'px',
+        height: (img ? rect.height : 32) + 'px',
+        objectFit: 'contain',
+        zIndex: '99999',
+        pointerEvents: 'none',
+        borderRadius: '18px',
+        transition: 'all 1.25s cubic-bezier(0.22, 1, 0.36, 1)',
+        opacity: '0.96'
+      });
+      document.body.appendChild(clone);
+
       requestAnimationFrame(() => {
-        Object.assign(clone.style, {
-          left: (cartRect.left + cartRect.width / 2 - 12) + 'px',
-          top: (cartRect.top + cartRect.height / 2 - 12) + 'px',
-          width: '24px',
-          height: '24px',
-          opacity: '0.1',
-          transform: 'scale(0.3)'
+        requestAnimationFrame(() => {
+          Object.assign(clone.style, {
+            left: (cartRect.left + cartRect.width / 2 - 14) + 'px',
+            top: (cartRect.top + cartRect.height / 2 - 14) + 'px',
+            width: '28px',
+            height: '28px',
+            opacity: '0.15',
+            transform: 'scale(0.35)'
+          });
         });
       });
-    });
 
-    setTimeout(() => {
-      clone.remove();
-      cartTarget.style.transition = 'transform 0.25s ease';
-      cartTarget.style.transform = 'scale(1.14)';
-      setTimeout(() => { cartTarget.style.transform = 'scale(1)'; }, 250);
-    }, 760);
+      setTimeout(() => {
+        clone.remove();
+        cartTarget.style.transition = 'transform 0.28s ease';
+        cartTarget.style.transform = 'scale(1.12)';
+        setTimeout(() => { cartTarget.style.transform = 'scale(1)'; }, 280);
+      }, 1260);
+    }, 30);
   }, true);
 </script>
-
 </body>
 </html>
