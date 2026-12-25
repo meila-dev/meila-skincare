@@ -1285,24 +1285,47 @@
     if (!img) return;
 
     const r = img.getBoundingClientRect();
-    const clone = img.cloneNode(true);
-    Object.assign(clone.style, {
-      position: 'fixed', left: r.left + 'px', top: r.top + 'px',
-      width: r.width + 'px', height: r.height + 'px', objectFit: 'contain',
-      zIndex: '99999', pointerEvents: 'none',
-      filter: 'drop-shadow(0 16px 24px rgba(58, 9, 18, 0.45))',
-      transition: 'all 1.6s cubic-bezier(0.22, 1, 0.36, 1)', opacity: '1'
+    const flyer = document.createElement('div');
+    Object.assign(flyer.style, {
+      position: 'fixed',
+      left: r.left + 'px',
+      top: r.top + 'px',
+      width: r.width + 'px',
+      height: r.height + 'px',
+      zIndex: '999999',
+      pointerEvents: 'none',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      background: 'transparent'
     });
-    document.body.appendChild(clone);
 
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      Object.assign(clone.style, {
-        left: (window.innerWidth / 2 - 22) + 'px',
-        top: (window.innerHeight - 55) + 'px',
-        width: '44px', height: '44px', opacity: '0.25'
-      });
-    }));
-    setTimeout(() => clone.remove(), 1650);
+    const pic = document.createElement('img');
+    pic.src = img.currentSrc || img.src;
+    Object.assign(pic.style, {
+      width: '100%',
+      height: '100%',
+      objectFit: 'contain',
+      background: 'transparent',
+      filter: 'drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55)) contrast(1.06)'
+    });
+    flyer.appendChild(pic);
+    document.body.appendChild(flyer);
+
+    const endX = (window.innerWidth / 2) - (r.left + r.width / 2);
+    const endY = (window.innerHeight - 45) - (r.top + r.height / 2);
+
+    const anim = flyer.animate([
+      { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+      { transform: 'translate(0px, -22px) scale(1.18)', opacity: 1, offset: 0.22 },
+      { transform: `translate(${endX}px, ${endY}px) scale(0.32)`, opacity: 0.95, offset: 0.9 },
+      { transform: `translate(${endX}px, ${endY}px) scale(0.15)`, opacity: 0 }
+    ], {
+      duration: 1450,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+    });
+
+    anim.onfinish = () => flyer.remove();
   }, true);
 </script>
 
