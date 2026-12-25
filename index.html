@@ -1276,8 +1276,7 @@
       <p>Les présentes CGV sont soumises au droit algérien. En cas de litige, une solution amiable sera recherchée en priorité avant toute saisine des juridictions compétentes.</p>
     </div>
   </div>
-  <script>
-  <script>
+ <script>
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (!btn || !btn.textContent.toLowerCase().includes('ajouter')) return;
@@ -1288,34 +1287,22 @@
     const r = img.getBoundingClientRect();
     const clone = img.cloneNode(true);
     Object.assign(clone.style, {
-      position: 'fixed',
-      left: r.left + 'px',
-      top: r.top + 'px',
-      width: r.width + 'px',
-      height: r.height + 'px',
-      objectFit: 'contain',
-      zIndex: '99999',
-      pointerEvents: 'none',
-      filter: 'drop-shadow(0 18px 28px rgba(58, 9, 18, 0.45))',
-      transition: 'transform 0.3s ease-out',
-      transform: 'scale(1.18)'
+      position: 'fixed', left: r.left + 'px', top: r.top + 'px',
+      width: r.width + 'px', height: r.height + 'px', objectFit: 'contain',
+      zIndex: '99999', pointerEvents: 'none',
+      filter: 'drop-shadow(0 16px 24px rgba(58, 9, 18, 0.45))',
+      transition: 'all 1.6s cubic-bezier(0.22, 1, 0.36, 1)', opacity: '1'
     });
     document.body.appendChild(clone);
 
-    // Étape 1 : le produit saute hors de sa carte en grand, puis plonge lentement vers le panier du bas
-    setTimeout(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
       Object.assign(clone.style, {
-        transition: 'all 1.55s cubic-bezier(0.22, 1, 0.36, 1)',
         left: (window.innerWidth / 2 - 22) + 'px',
         top: (window.innerHeight - 55) + 'px',
-        width: '44px',
-        height: '44px',
-        transform: 'scale(0.85) rotate(-8deg)',
-        opacity: '0.35'
+        width: '44px', height: '44px', opacity: '0.25'
       });
-    }, 240);
-
-    setTimeout(() => clone.remove(), 1820);
+    }));
+    setTimeout(() => clone.remove(), 1650);
   }, true);
 </script>
 
