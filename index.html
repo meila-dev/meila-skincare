@@ -1381,8 +1381,7 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       el.style.setProperty('-webkit-text-fill-color', '#2D181C', 'important');
       el.style.setProperty('background-color', '#FFFFFF', 'important');
     });
-
-  <script>
+<script>
   function enforceStopDeskOver12000() {
     const subEl = document.getElementById("summary-subtotal");
     const shipEl = document.getElementById("summary-shipping");
@@ -1392,11 +1391,10 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
     if (!subEl || !shipEl || !totEl || !homeRadio || !deskRadio) return;
 
     const subNum = parseInt(subEl.textContent.replace(/\D/g, ""), 10) || 0;
-    const homeLabel = homeRadio.closest('label') || homeRadio.parentElement;
+    const homeCard = homeRadio.closest('label') || homeRadio.parentElement;
 
     if (subNum >= 12000) {
-      // Cache l'option À Domicile et bascule sur Stop Desk (sauf si Akbou est déjà coché)
-      if (homeLabel) homeLabel.style.display = "none";
+      if (homeCard) homeCard.style.setProperty("display", "none", "important");
       if (homeRadio.checked) {
         deskRadio.checked = true;
         if (typeof calculateTotals === "function") calculateTotals();
@@ -1404,18 +1402,17 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
       if (currentType === "desk") {
         shipEl.textContent = "Gratuite Stop Desk (0 DA)";
-        shipEl.style.color = "#15803D";
-        shipEl.style.fontWeight = "600";
+        shipEl.style.setProperty("color", "#15803D", "important");
+        shipEl.style.setProperty("font-weight", "600", "important");
         totEl.textContent = subEl.textContent;
       }
     } else {
-      // Réaffiche l'option À Domicile si le panier repasse sous 12 000 DA
-      if (homeLabel) homeLabel.style.display = "";
-      shipEl.style.color = "";
-      shipEl.style.fontWeight = "";
+      if (homeCard) homeCard.style.removeProperty("display");
+      shipEl.style.removeProperty("color");
+      shipEl.style.removeProperty("font-weight");
     }
   }
-  setInterval(enforceStopDeskOver12000, 250);
+  setInterval(enforceStopDeskOver12000, 200);
 </script>
 </body>
 </html>
