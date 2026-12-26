@@ -1364,6 +1364,12 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
     }
   }
   setInterval(enforceFreeShippingOver12000, 250);
+    
+    document.querySelectorAll('select, option').forEach(el => {
+      el.style.setProperty('color', '#2D181C', 'important');
+      el.style.setProperty('-webkit-text-fill-color', '#2D181C', 'important');
+      el.style.setProperty('background-color', '#FFFFFF', 'important');
+    });
 </script>
 </body>
 </html>
