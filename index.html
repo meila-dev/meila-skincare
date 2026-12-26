@@ -1381,6 +1381,28 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       el.style.setProperty('-webkit-text-fill-color', '#2D181C', 'important');
       el.style.setProperty('background-color', '#FFFFFF', 'important');
     });
+
+  function enforceFreeShippingOver12000() {
+    const subEl = document.getElementById("summary-subtotal");
+    const shipEl = document.getElementById("summary-shipping");
+    const totEl = document.getElementById("summary-total");
+    if (!subEl || !shipEl || !totEl) return;
+
+    const subNum = parseInt(subEl.textContent.replace(/\D/g, ""), 10) || 0;
+    const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value;
+
+    if (subNum >= 12000 && deliveryType === "desk") {
+      shipEl.textContent = "Gratuite Stop Desk (0 DA)";
+      shipEl.style.color = "#15803D";
+      shipEl.style.fontWeight = "600";
+      totEl.textContent = subEl.textContent;
+    } else {
+      shipEl.style.color = "";
+      shipEl.style.fontWeight = "";
+      if (typeof calculateTotals === "function") calculateTotals();
+    }
+  }
+  setInterval(enforceFreeShippingOver12000, 300);
 </script>
 </body>
 </html>
