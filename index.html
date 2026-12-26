@@ -1400,13 +1400,31 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
         deskRadio.checked = true;
         if (typeof calculateTotals === "function") calculateTotals();
       }
-            const deskCard = deskRadio.closest('label') || deskRadio.parentElement;
+                  const deskCard = deskRadio.closest('label') || deskRadio.parentElement;
       if (deskCard) {
-        let badge = deskCard.querySelector('.desk-free-badge');
-        if (!badge) {
-          badge = document.createElement('span');
-          badge.className = 'desk-free-badge';
-          badge.style.cssText = 'color:#15803D !important; font-weight:700 !important; margin-left:6px;';
+        deskCard.childNodes.forEach(node => {
+          if (node.nodeType === 3 && /\d+\s*DA/.test(node.textContent)) {
+            const sp = document.createElement('span');
+            sp.textContent = node.textContent.replace(/\d+\s*DA/, 'Offerte (0 DA)');
+            sp.style.cssText = 'color:#15803D !important; font-weight:700 !important;';
+            node.replaceWith(sp);
+          }
+        });
+        deskCard.querySelectorAll('*').forEach(el => {
+          if (el.tagName !== 'INPUT' && el.children.length === 0 && /\d+\s*DA/.test(el.textContent)) {
+            el.textContent = el.textContent.replace(/\d+\s*DA/, 'Offerte (0 DA)');
+            el.style.setProperty("color", "#15803D", "important");
+            el.style.setProperty("font-weight", "700", "important");
+          }
+        });
+      }
+      const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
+      if (currentType === "desk") {
+        shipEl.textContent = "Offerte (0 DA)";
+        shipEl.style.setProperty("color", "#15803D", "important");
+        shipEl.style.setProperty("font-weight", "700", "important");
+        totEl.textContent = subEl.textContent;
+      }
           deskCard.appendChild(badge);
         }
         badge.textContent = "• Offerte (0 DA)";
