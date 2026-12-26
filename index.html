@@ -1346,6 +1346,17 @@
     anim.onfinish = () => flyer.remove();
   }, true);
 </script>
-
+<script>
+  function fixSelectColors() {
+    document.querySelectorAll('select, option, input:not(#search-input):not(.search-input), textarea').forEach(el => {
+      el.style.setProperty('color', '#2D181C', 'important');
+      el.style.setProperty('-webkit-text-fill-color', '#2D181C', 'important');
+      el.style.setProperty('background-color', '#FFFFFF', 'important');
+      el.style.setProperty('opacity', '1', 'important');
+    });
+  }
+  fixSelectColors();
+  setInterval(fixSelectColors, 400);
+</script>
 </body>
 </html>
