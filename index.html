@@ -1400,25 +1400,8 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
         deskRadio.checked = true;
         if (typeof calculateTotals === "function") calculateTotals();
       }
-                        const deskBox = document.getElementById("opt-desk-card") || deskRadio.closest("label") || deskRadio.parentElement;
-      if (deskBox) {
-        deskBox.querySelectorAll("strong, b, span").forEach(el => {
-          if (!el.querySelector("input") && /\d.*DA/.test(el.textContent)) {
-            el.textContent = "Offerte (0 DA)";
-            el.style.setProperty("color", "#15803D", "important");
-            el.style.setProperty("font-weight", "700", "important");
-          }
-        });
-      }
-
-          deskCard.appendChild(badge);
-        }
-        badge.textContent = "• Offerte (0 DA)";
-        deskCard.querySelectorAll('span:not(.desk-free-badge), strong, b').forEach(el => {
-          if (el.textContent.includes('DA')) el.style.setProperty("display", "none", "important");
-        });
-      }
-      const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
+    }
+            const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
       if (currentType === "desk") {
         shipEl.textContent = "Gratuite Stop Desk (0 DA)";
         shipEl.style.setProperty("color", "#15803D", "important");
@@ -1430,7 +1413,7 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       shipEl.style.removeProperty("color");
       shipEl.style.removeProperty("font-weight");
     }
-  setInterval(enforceStopDeskOver12000, 200);
+setInterval(enforceStopDeskOver12000, 200);
 </script>
 </body>
 </html>
