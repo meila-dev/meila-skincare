@@ -1165,7 +1165,8 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
         const chosenSlot = document.getElementById("akbou-slot")?.value || "Matin";
         ship = 0; dl = `Main propre Akbou (${chosenDay} - ${chosenSlot})`; addr = "En face bibliothèque Haroun";
       } else {
-        const isFreeShip = sub >= 12000;
+        const screenSub = parseInt((document.getElementById("summary-subtotal")?.textContent || "0").replace(/\D/g, ""), 10) || 0;
+        const isFreeShip = (sub >= 12000) || (screenSub >= 12000);
         ship = isFreeShip ? 0 : ((type === "desk" && w.desk !== null) ? w.desk : w.home);
         dl = ((type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile") + (isFreeShip ? " — Livraison Offerte" : "");
         addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
