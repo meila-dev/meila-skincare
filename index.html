@@ -1425,7 +1425,7 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
         shipEl.style.setProperty("font-weight", "600", "important");
         totEl.textContent = subEl.textContent;
       }
-    } else {
+    else {
       if (homeCard) homeCard.style.removeProperty("display");
       shipEl.style.removeProperty("color");
       shipEl.style.removeProperty("font-weight");
