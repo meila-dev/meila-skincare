@@ -1383,7 +1383,7 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       el.style.setProperty('background-color', '#FFFFFF', 'important');
     });
 
-  function enforceStopDeskOver12000() {
+    function enforceStopDeskOver12000() {
     const subEl = document.getElementById("summary-subtotal");
     const shipEl = document.getElementById("summary-shipping");
     const totEl = document.getElementById("summary-total");
@@ -1395,26 +1395,31 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
     const homeCard = homeRadio.closest('label') || homeRadio.parentElement;
 
     if (subNum >= 12000) {
-      if (homeCard) homeCard.style.setProperty("display", "none", "important");
+      if (homeCard && homeCard.style.display !== "none") {
+        homeCard.style.setProperty("display", "none", "important");
+      }
       if (homeRadio.checked) {
         deskRadio.checked = true;
         if (typeof calculateTotals === "function") calculateTotals();
       }
-    }
-            const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
-      if (currentType === "desk") {
+      const currentType = document.querySelector('input[name="deliveryType"]:checked')?.value;
+      if (currentType === "desk" && shipEl.textContent !== "Gratuite Stop Desk (0 DA)") {
         shipEl.textContent = "Gratuite Stop Desk (0 DA)";
         shipEl.style.setProperty("color", "#15803D", "important");
-        shipEl.style.setProperty("font-weight", "600", "important");
+        shipEl.style.setProperty("font-weight", "700", "important");
         totEl.textContent = subEl.textContent;
       }
-    else {
-      if (homeCard) homeCard.style.removeProperty("display");
-      shipEl.style.removeProperty("color");
-      shipEl.style.removeProperty("font-weight");
+    } else {
+      if (homeCard && homeCard.style.display === "none") {
+        homeCard.style.removeProperty("display");
+      }
+      if (shipEl.style.color) {
+        shipEl.style.removeProperty("color");
+        shipEl.style.removeProperty("font-weight");
+      }
     }
   }
-setInterval(enforceStopDeskOver12000, 200);
+  setInterval(enforceStopDeskOver12000, 300);
 </script>
 </body>
 </html>
