@@ -1159,14 +1159,16 @@
         return `${p.name} (x${q})`;
       }).join(" + ");
 
-      let ship = 0, dl = "", addr = "";
+            let ship = 0, dl = "", addr = "";
+      const cartSub = cart.reduce((sum, item) => sum + (Number(item.price) * Number(item.qty)), 0);
       if (type === "akbou") {
         const chosenDay = document.getElementById("akbou-day")?.value || "Samedi";
         const chosenSlot = document.getElementById("akbou-slot")?.value || "Matin";
         ship = 0; dl = `Main propre Akbou (${chosenDay} - ${chosenSlot})`; addr = "En face bibliothèque Haroun";
       } else {
-        ship = (type === "desk") ? w.desk : w.home;
-        dl = (type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile";
+        const isFreeShip = cartSub >= 12000;
+        ship = isFreeShip ? 0 : ((type === "desk") ? w.desk : w.home);
+        dl = ((type === "desk") ? "Stop Desk (Bureau Anderson)" : "À Domicile") + (isFreeShip ? " — Livraison Offerte" : "");
         addr = document.getElementById("cust-commune").value + (document.getElementById("cust-address").value ? " - " + document.getElementById("cust-address").value : "");
       }
 
