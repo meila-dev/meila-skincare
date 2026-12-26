@@ -1344,6 +1344,26 @@ function calculateTotals() { let sub = 0; for (const [id, q] of Object.entries(c
       <p>Les présentes CGV sont soumises au droit algérien. En cas de litige, une solution amiable sera recherchée en priorité avant toute saisine des juridictions compétentes.</p>
     </div>
   </div>
+  <script>
+  function enforceFreeShippingOver12000() {
+    const subEl = document.getElementById("summary-subtotal");
+    const shipEl = document.getElementById("summary-shipping");
+    const totEl = document.getElementById("summary-total");
+    if (!subEl || !shipEl || !totEl) return;
+
+    // Récupère le montant numérique du sous-total (ex: "29 800 DA" -> 29800)
+    const subNum = parseInt(subEl.textContent.replace(/\D/g, ""), 10) || 0;
+    if (subNum >= 12000) {
+      shipEl.textContent = "Gratuite (0 DA)";
+      shipEl.style.color = "#15803D";
+      shipEl.style.fontWeight = "600";
+      totEl.textContent = subEl.textContent;
+    } else {
+      shipEl.style.color = "";
+      shipEl.style.fontWeight = "";
+    }
+  }
+  setInterval(enforceFreeShippingOver12000, 250);
 </script>
 </body>
 </html>
